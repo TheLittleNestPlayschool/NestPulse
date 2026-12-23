@@ -3,30 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101b29">
+<meta name="theme-color" content="#f3f6f9">
 <title>NestPulse · Head Office</title>
 <style>
-:root{color-scheme:dark;--bg:#101923;--panel:#182532;--border:#2a3948;--ink:#edf3f7;--muted:#91a5b7;--teal:#59d5b1;--amber:#f3bf65;--red:#ff8d92;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{color-scheme:light;--bg:#f3f6f9;--panel:#ffffff;--border:#dce4eb;--ink:#182c3e;--muted:#617284;--teal:#147c63;--amber:#95600e;--red:#bd3449;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);height:100dvh;overflow:hidden}button{font:inherit;color:inherit}button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .app{height:100%;display:flex;flex-direction:column;padding:clamp(8px,1vw,18px);gap:10px;max-width:1920px;margin:auto}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;border-bottom:1px solid var(--border);padding:0 2px 10px}
-.identity{display:flex;align-items:center;gap:11px;min-width:0}.logo{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;background:#173f3b;border:1px solid #34675d;border-radius:10px;color:var(--teal)}.logo svg{width:27px;height:27px}
-h1{font-size:23px;line-height:1.1;letter-spacing:-.8px;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap}.header-right{display:flex;align-items:center;gap:15px;white-space:nowrap;font-size:12px;color:var(--muted)}.demo{border:1px solid #69532d;border-radius:5px;padding:5px 8px;color:var(--amber);background:#332a1c;font-size:10px;font-weight:650;letter-spacing:.5px}
+.identity{display:flex;align-items:center;gap:11px;min-width:0}.logo{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;background:#e1f5ee;border:1px solid #b7e2d4;border-radius:10px;color:var(--teal)}.logo svg{width:27px;height:27px}
+h1{font-size:23px;line-height:1.1;letter-spacing:-.8px;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap}.header-right{display:flex;align-items:center;gap:15px;white-space:nowrap;font-size:12px;color:var(--muted)}.demo{border:1px solid #ead3a3;border-radius:5px;padding:5px 8px;color:var(--amber);background:#fff5df;font-size:10px;font-weight:650;letter-spacing:.5px}
 .toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:26px}.scope{font-weight:650;font-size:13px}.date{font-size:11px;color:var(--muted)}
 .dashboard{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
-.tile{appearance:none;text-align:left;min-width:0;min-height:0;display:flex;flex-direction:column;gap:clamp(3px,.6vh,8px);padding:clamp(8px,1vw,16px);background:var(--panel);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:background .15s,border-color .15s;overflow:hidden}.tile:hover{background:#203344;border-color:#527d80}
+.tile{appearance:none;text-align:left;min-width:0;min-height:0;display:flex;flex-direction:column;gap:clamp(3px,.6vh,8px);padding:clamp(8px,1vw,16px);background:var(--panel);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:background .15s,border-color .15s;overflow:hidden}.tile:hover{background:#f7fbfd;border-color:#9aafc0}
 .tile-top{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:clamp(11px,1vw,15px);font-weight:650;white-space:nowrap}.arrow{color:var(--muted);font-size:16px}.primary{display:flex;align-items:baseline;gap:8px;min-height:0}.primary strong{font-size:clamp(23px,3.6vh,36px);font-weight:650;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums}.primary span{font-size:clamp(10px,.85vw,12px);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .metrics{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;min-height:0;padding-top:3px;border-top:1px solid var(--border)}.metric{display:flex;align-items:center;justify-content:space-between;gap:6px;line-height:1.12;font-size:clamp(10px,.9vw,13px);min-height:0}.metric span:first-child{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.metric span:last-child{font-weight:620;font-variant-numeric:tabular-nums;white-space:nowrap}.good{color:var(--teal)}.warn{color:var(--amber)}.bad{color:var(--red)}
 footer{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--muted);min-height:13px}.detail{display:none;flex:1;min-height:0;flex-direction:column;gap:12px}.detail.active{display:flex}.back{background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:7px 12px;cursor:pointer}.back:hover{border-color:var(--teal)}.detail-top{display:flex;align-items:center;gap:12px}.detail-top h2{margin:0;font-size:20px}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px}.summary-item{border:1px solid var(--border);background:var(--panel);border-radius:8px;padding:12px}.summary-item strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.summary-item span{font-size:11px;color:var(--muted)}.table-panel{flex:1;min-height:0;border:1px solid var(--border);border-radius:9px;background:var(--panel);display:flex;flex-direction:column;overflow:auto}.table-caption{padding:12px 15px;color:var(--muted);font-size:12px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:550}td button{background:none;border:none;padding:0;color:var(--teal);text-align:left;cursor:pointer}td button:hover{text-decoration:underline}.empty{padding:18px;color:var(--muted);font-size:13px}.hidden{display:none!important}
 @media(max-height:730px) and (min-width:841px){.app{gap:6px;padding:8px}.dashboard{gap:7px}.tile{gap:3px;padding:7px 10px}.metric{font-size:11px}.primary strong{font-size:25px}header{min-height:42px;padding-bottom:5px}.logo{width:34px;height:34px}.toolbar{min-height:18px}}
 @media(max-width:840px){body{height:auto;min-height:100dvh;overflow:auto}.app{min-height:100dvh}.dashboard{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(178px,auto)}.tile{padding:12px;gap:7px}.primary strong{font-size:30px}.header-right{gap:6px}.header-right .clock{display:none}.detail{min-height:75vh}.tile-top{font-size:13px}.metric{font-size:12px}.table-panel{min-height:200px}}
 @media(max-width:430px){.app{padding:7px}.dashboard{gap:6px}.tile{padding:9px}.tile-top{font-size:11px}.primary{gap:5px}.primary strong{font-size:25px}.primary span{font-size:10px}.metric{font-size:10px}.sub{font-size:10px}.demo{font-size:9px}.identity{gap:6px}}
+
+/* Dense network overview: eight cards across, five business-area rows. */
+.app{padding:10px 14px;gap:8px;max-width:none}
+header{min-height:44px;padding-bottom:8px}
+.dashboard{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:7px}
+.tile{padding:9px 10px;gap:5px;border-radius:7px;border-top:3px solid var(--accent,#b8c8d6);box-shadow:0 1px 2px #192c4010}
+.tile[data-group="network"]{--accent:#79c0aa}
+.tile[data-group="sales"]{--accent:#83acd8}
+.tile[data-group="operations"]{--accent:#b1a2d9}
+.tile[data-group="finance"]{--accent:#e3bf73}
+.tile[data-group="apps"]{--accent:#83c4ca}
+.tile-top{font-size:clamp(10px,.9vw,13px);white-space:normal;line-height:1.15;min-height:16px}
+.arrow{display:none}
+.primary{gap:4px;display:block}
+.primary strong{font-size:clamp(23px,3.7vh,34px);letter-spacing:-.7px;line-height:1}
+.primary span{display:none}
+.metrics{gap:3px;padding-top:4px;justify-content:flex-start}
+.metric{font-size:clamp(9px,.76vw,11px);line-height:1.2}
+.metric span:first-child{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.toolbar{min-height:20px}
+@media(min-width:841px) and (max-height:740px){.app{padding:7px 10px;gap:5px}.dashboard{gap:5px}.tile{padding:5px 7px;gap:4px}.tile-top{min-height:12px}.primary strong{font-size:clamp(19px,3.5vh,27px)}.metrics{gap:2px;padding-top:3px}.metric{font-size:clamp(9px,.76vw,11px)}}
+@media(min-width:841px) and (max-width:1100px){.tile{padding-left:5px;padding-right:5px}.tile-top{font-size:10px}.metric{font-size:9px}.primary strong{font-size:23px}}
+@media(max-width:840px){.dashboard{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(112px,auto)}.tile{padding:8px;gap:6px}.tile-top{font-size:12px}.primary strong{font-size:26px}.metric{font-size:10px}}
+@media(max-width:540px){.dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.tile-top{font-size:12px}.metric{font-size:11px}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header><div class="identity"><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h6l4-9 5 16 4-7h7"/><path opacity=".4" d="M3 5h26M3 27h26"/></svg></div><div><h1>NestPulse</h1><div class="sub">The Little Nest Playschool · Head Office</div></div></div><div class="header-right"><span id="clock" class="clock"></span><span class="demo">DESIGN PREVIEW · NO LIVE DATA</span></div></header>
-<div class="toolbar" id="toolbar"><span class="scope">Network overview</span><span class="date" id="date"></span></div>
+<div class="toolbar" id="toolbar"><span class="scope">Network overview · 40 metrics</span><span class="date" id="date"></span></div>
 <main class="dashboard" id="dashboard" aria-label="Network dashboard"></main>
 <section class="detail" id="detail" aria-label="Dashboard detail"><div class="detail-top"><button class="back" id="back" type="button">← Back</button><h2 id="detail-title"></h2></div><div class="summary" id="summary"></div><div class="table-panel" id="table-panel"></div></section>
 <footer><span>Read-only dashboard</span><span>Xano · Awaiting API connection</span></footer>
@@ -35,22 +60,785 @@ footer{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:v
 "use strict";
 // Design-only fixtures. Never replace unavailable live data with these values.
 const categories=[
-{id:"network",title:"Network",primary:["18","Active branches"],metrics:[["Active students","624"],["Active teachers","42"],["Opening soon","2"]]},
-{id:"capacity",title:"Capacity & Occupancy",primary:["57.8%","Occupancy","warn"],metrics:[["Total capacity","1,080"],["Assigned","624"],["Available","456"]]},
-{id:"enrollment",title:"Enrollment",primary:["624","Active students"],metrics:[["New today","4","good"],["New this week","12"],["New this month","38"],["Withdrawals month","6","warn"],["Net growth","+32","good"]]},
-{id:"advertising",title:"Advertising",primary:["62","Inquiries today"],metrics:[["Spend today","₱4,200"],["Cost / inquiry","₱68"],["Month spend","₱84,000"],["Cost / enrollment","₱2,211"]]},
-{id:"sales",title:"Sales Journey",primary:["24","Follow-ups due","warn"],metrics:[["New inquiries","62"],["Awaiting response","11"],["Overdue","8","bad"],["Enrolled this month","38","good"],["Conversion rate","12.5%"]]},
-{id:"trials",title:"Free Trials",primary:["28","Scheduled"],metrics:[["Completed","16"],["Converted","7","good"],["Conversion rate","43.8%"],["Upcoming","12"]]},
-{id:"attendance",title:"Attendance",primary:["91%","Attendance today","good"],metrics:[["Expected","312"],["Present","284"],["Absent","28","warn"]]},
-{id:"sessions",title:"Sessions & Reports",primary:["54","Scheduled today"],metrics:[["Completed","36"],["In progress","6"],["Reports completed","32"],["Reports outstanding","4","warn"],["Active teachers","36"]]},
-{id:"learning",title:"Learning & Media",primary:["76","Special moments"],metrics:[["Photos uploaded","386"],["Videos uploaded","42"],["Learning records","284"],["Sessions documented","32"]]},
-{id:"finance",title:"Financial",primary:["₱2.8M","Tuition revenue"],metrics:[["Outstanding tuition","₱124K","warn"],["Royalties collected","₱224K"],["Outstanding royalties","₱12K","warn"],["Maintenance collected","₱54K"],["Outstanding maintenance","₱6K","warn"]]},
-{id:"usage",title:"Application Usage",primary:["273","Active users today"],metrics:[["NestGuide","38"],["NestHub","14"],["NestHome","216"],["Ads Journey","5"],["Inactive branches","2","warn"]]},
-{id:"alerts",title:"Alerts",primary:["7","Attention required","bad"],metrics:[["Low occupancy","4","warn"],["Inactive branches","2","warn"],["System errors","1","bad"]]}
+  {
+    "id": "branches",
+    "title": "Branches",
+    "group": "network",
+    "primary": [
+      "18",
+      "Active branches"
+    ],
+    "metrics": [
+      [
+        "Opening soon",
+        "2"
+      ],
+      [
+        "Inactive",
+        "2",
+        "warn"
+      ]
+    ]
+  },
+  {
+    "id": "enrollment",
+    "title": "Enrollment",
+    "group": "network",
+    "primary": [
+      "624",
+      "Active students"
+    ],
+    "metrics": [
+      [
+        "New today",
+        "+4",
+        "good"
+      ],
+      [
+        "Pullouts today",
+        "−1",
+        "bad"
+      ]
+    ]
+  },
+  {
+    "id": "occupancy",
+    "title": "Occupancy",
+    "group": "network",
+    "primary": [
+      "57.8%",
+      "Occupancy"
+    ],
+    "metrics": [
+      [
+        "Capacity",
+        "1,080"
+      ],
+      [
+        "Available",
+        "456"
+      ]
+    ]
+  },
+  {
+    "id": "teachers",
+    "title": "Teachers",
+    "group": "network",
+    "primary": [
+      "42",
+      "Active teachers"
+    ],
+    "metrics": [
+      [
+        "On duty",
+        "36"
+      ],
+      [
+        "Absent",
+        "2",
+        "warn"
+      ]
+    ]
+  },
+  {
+    "id": "renewals",
+    "title": "Renewals",
+    "group": "network",
+    "primary": [
+      "28",
+      "Renewals due"
+    ],
+    "metrics": [
+      [
+        "Due today",
+        "4"
+      ],
+      [
+        "Overdue",
+        "6",
+        "warn"
+      ]
+    ]
+  },
+  {
+    "id": "starts",
+    "title": "Upcoming Starts",
+    "group": "network",
+    "primary": [
+      "12",
+      "Upcoming starts"
+    ],
+    "metrics": [
+      [
+        "Today",
+        "3"
+      ],
+      [
+        "Next 7 days",
+        "9"
+      ]
+    ]
+  },
+  {
+    "id": "retention",
+    "title": "Retention",
+    "group": "network",
+    "primary": [
+      "94%",
+      "Monthly retention"
+    ],
+    "metrics": [
+      [
+        "Previous month",
+        "92%"
+      ],
+      [
+        "Change",
+        "+2 pp",
+        "good"
+      ]
+    ]
+  },
+  {
+    "id": "growth",
+    "title": "Monthly Growth",
+    "group": "network",
+    "primary": [
+      "+32",
+      "Net enrollment growth"
+    ],
+    "metrics": [
+      [
+        "New",
+        "38",
+        "good"
+      ],
+      [
+        "Pullouts",
+        "6",
+        "bad"
+      ]
+    ]
+  },
+  {
+    "id": "inquiries",
+    "title": "Inquiries Today",
+    "group": "sales",
+    "primary": [
+      "62",
+      "New inquiries today"
+    ],
+    "metrics": [
+      [
+        "Yesterday",
+        "54"
+      ],
+      [
+        "Change",
+        "+14.8%",
+        "good"
+      ]
+    ]
+  },
+  {
+    "id": "adspend",
+    "title": "Ad Spend Today",
+    "group": "sales",
+    "primary": [
+      "₱4,200",
+      "Today's ad spend"
+    ],
+    "metrics": [
+      [
+        "Month",
+        "₱84K"
+      ],
+      [
+        "Budget today",
+        "₱4,500"
+      ]
+    ]
+  },
+  {
+    "id": "leadcost",
+    "title": "Cost / Inquiry",
+    "group": "sales",
+    "primary": [
+      "₱68",
+      "Cost per inquiry today"
+    ],
+    "metrics": [
+      [
+        "Yesterday",
+        "₱72"
+      ],
+      [
+        "Month",
+        "₱70"
+      ]
+    ]
+  },
+  {
+    "id": "followups",
+    "title": "Follow-ups",
+    "group": "sales",
+    "primary": [
+      "24",
+      "Due follow-ups"
+    ],
+    "metrics": [
+      [
+        "Completed",
+        "36"
+      ],
+      [
+        "Overdue",
+        "8",
+        "bad"
+      ]
+    ]
+  },
+  {
+    "id": "awaiting",
+    "title": "Awaiting Reply",
+    "group": "sales",
+    "primary": [
+      "11",
+      "Inquiries awaiting reply"
+    ],
+    "metrics": [
+      [
+        "Overdue",
+        "3",
+        "bad"
+      ],
+      [
+        "New today",
+        "8"
+      ]
+    ]
+  },
+  {
+    "id": "trials",
+    "title": "Free Trials",
+    "group": "sales",
+    "primary": [
+      "28",
+      "Scheduled trials"
+    ],
+    "metrics": [
+      [
+        "Completed",
+        "16"
+      ],
+      [
+        "Upcoming",
+        "12"
+      ]
+    ]
+  },
+  {
+    "id": "adconversion",
+    "title": "Ad Enrollments",
+    "group": "sales",
+    "primary": [
+      "7",
+      "Trial conversions"
+    ],
+    "metrics": [
+      [
+        "Month",
+        "38"
+      ],
+      [
+        "Cost/enroll.",
+        "₱2,211"
+      ]
+    ]
+  },
+  {
+    "id": "conversionrate",
+    "title": "Conversion Rate",
+    "group": "sales",
+    "primary": [
+      "12.5%",
+      "Inquiry conversion rate"
+    ],
+    "metrics": [
+      [
+        "Trial conversion",
+        "43.8%"
+      ],
+      [
+        "Period",
+        "Month"
+      ]
+    ]
+  },
+  {
+    "id": "attendance",
+    "title": "Attendance",
+    "group": "operations",
+    "primary": [
+      "91%",
+      "Attendance today"
+    ],
+    "metrics": [
+      [
+        "Expected",
+        "312"
+      ],
+      [
+        "Present",
+        "284"
+      ]
+    ]
+  },
+  {
+    "id": "presence",
+    "title": "Present",
+    "group": "operations",
+    "primary": [
+      "284",
+      "Students present today"
+    ],
+    "metrics": [
+      [
+        "Expected",
+        "312"
+      ],
+      [
+        "Drop-ins",
+        "6"
+      ]
+    ]
+  },
+  {
+    "id": "absences",
+    "title": "Absent",
+    "group": "operations",
+    "primary": [
+      "28",
+      "Students absent today"
+    ],
+    "metrics": [
+      [
+        "Rate",
+        "9%"
+      ],
+      [
+        "Yesterday",
+        "25"
+      ]
+    ]
+  },
+  {
+    "id": "sessions",
+    "title": "Sessions Today",
+    "group": "operations",
+    "primary": [
+      "54",
+      "Scheduled sessions"
+    ],
+    "metrics": [
+      [
+        "Completed",
+        "36"
+      ],
+      [
+        "In progress",
+        "6"
+      ]
+    ]
+  },
+  {
+    "id": "completed",
+    "title": "Sessions Completed",
+    "group": "operations",
+    "primary": [
+      "36",
+      "Completed sessions"
+    ],
+    "metrics": [
+      [
+        "Scheduled",
+        "54"
+      ],
+      [
+        "Remaining",
+        "18"
+      ]
+    ]
+  },
+  {
+    "id": "reports",
+    "title": "Reports Due",
+    "group": "operations",
+    "primary": [
+      "4",
+      "Outstanding reports"
+    ],
+    "metrics": [
+      [
+        "Completed",
+        "32"
+      ],
+      [
+        "Expected",
+        "36"
+      ]
+    ]
+  },
+  {
+    "id": "teacherabsence",
+    "title": "Teacher Absences",
+    "group": "operations",
+    "primary": [
+      "2",
+      "Teachers absent today"
+    ],
+    "metrics": [
+      [
+        "Active",
+        "42"
+      ],
+      [
+        "Rate",
+        "4.8%"
+      ]
+    ]
+  },
+  {
+    "id": "dropins",
+    "title": "Drop-ins",
+    "group": "operations",
+    "primary": [
+      "6",
+      "Drop-ins today"
+    ],
+    "metrics": [
+      [
+        "Yesterday",
+        "4"
+      ],
+      [
+        "Month",
+        "48"
+      ]
+    ]
+  },
+  {
+    "id": "revenue",
+    "title": "Tuition Revenue",
+    "group": "finance",
+    "primary": [
+      "₱2.8M",
+      "Tuition revenue this month"
+    ],
+    "metrics": [
+      [
+        "Today",
+        "₱85K"
+      ],
+      [
+        "Previous month",
+        "₱2.6M"
+      ]
+    ]
+  },
+  {
+    "id": "receivables",
+    "title": "Tuition Outstanding",
+    "group": "finance",
+    "primary": [
+      "₱124K",
+      "Outstanding tuition"
+    ],
+    "metrics": [
+      [
+        "Overdue",
+        "₱78K"
+      ],
+      [
+        "Families",
+        "23"
+      ]
+    ]
+  },
+  {
+    "id": "royalty",
+    "title": "Royalties Collected",
+    "group": "finance",
+    "primary": [
+      "₱224K",
+      "Royalties collected"
+    ],
+    "metrics": [
+      [
+        "Outstanding",
+        "₱12K"
+      ],
+      [
+        "Month",
+        "₱224K"
+      ]
+    ]
+  },
+  {
+    "id": "royaltydue",
+    "title": "Royalties Due",
+    "group": "finance",
+    "primary": [
+      "₱12K",
+      "Outstanding royalties"
+    ],
+    "metrics": [
+      [
+        "Branches",
+        "3"
+      ],
+      [
+        "Overdue",
+        "₱8K"
+      ]
+    ]
+  },
+  {
+    "id": "maintenance",
+    "title": "Maintenance Fees",
+    "group": "finance",
+    "primary": [
+      "₱54K",
+      "Maintenance collected"
+    ],
+    "metrics": [
+      [
+        "Outstanding",
+        "₱6K"
+      ],
+      [
+        "Branches due",
+        "2"
+      ]
+    ]
+  },
+  {
+    "id": "adcosts",
+    "title": "Ad Costs · Month",
+    "group": "finance",
+    "primary": [
+      "₱84K",
+      "Ad costs this month"
+    ],
+    "metrics": [
+      [
+        "Today",
+        "₱4,200"
+      ],
+      [
+        "Prior month",
+        "₱79K"
+      ]
+    ]
+  },
+  {
+    "id": "collections",
+    "title": "Collections Today",
+    "group": "finance",
+    "primary": [
+      "₱85K",
+      "Payments received today"
+    ],
+    "metrics": [
+      [
+        "Receipts",
+        "24"
+      ],
+      [
+        "Pending",
+        "3",
+        "warn"
+      ]
+    ]
+  },
+  {
+    "id": "overduefees",
+    "title": "Overdue Fees",
+    "group": "finance",
+    "primary": [
+      "23",
+      "Families with overdue fees"
+    ],
+    "metrics": [
+      [
+        "Amount",
+        "₱78K"
+      ],
+      [
+        "Due today",
+        "4"
+      ]
+    ]
+  },
+  {
+    "id": "nestguide",
+    "title": "NestGuide",
+    "group": "apps",
+    "primary": [
+      "38",
+      "Active teachers on NestGuide"
+    ],
+    "metrics": [
+      [
+        "Today",
+        "38"
+      ],
+      [
+        "Inactive",
+        "4",
+        "warn"
+      ]
+    ]
+  },
+  {
+    "id": "nesthub",
+    "title": "NestHub",
+    "group": "apps",
+    "primary": [
+      "14",
+      "Active franchise users"
+    ],
+    "metrics": [
+      [
+        "Today",
+        "14"
+      ],
+      [
+        "Inactive branches",
+        "2",
+        "warn"
+      ]
+    ]
+  },
+  {
+    "id": "nesthome",
+    "title": "NestHome",
+    "group": "apps",
+    "primary": [
+      "216",
+      "Active parents on NestHome"
+    ],
+    "metrics": [
+      [
+        "Today",
+        "216"
+      ],
+      [
+        "Yesterday",
+        "198"
+      ]
+    ]
+  },
+  {
+    "id": "adsjourney",
+    "title": "Ads Journey",
+    "group": "apps",
+    "primary": [
+      "5",
+      "Active administrators"
+    ],
+    "metrics": [
+      [
+        "Today",
+        "5"
+      ],
+      [
+        "Yesterday",
+        "4"
+      ]
+    ]
+  },
+  {
+    "id": "photos",
+    "title": "Photos",
+    "group": "apps",
+    "primary": [
+      "386",
+      "Photos uploaded today"
+    ],
+    "metrics": [
+      [
+        "Yesterday",
+        "342"
+      ],
+      [
+        "Month",
+        "8,420"
+      ]
+    ]
+  },
+  {
+    "id": "videos",
+    "title": "Videos",
+    "group": "apps",
+    "primary": [
+      "42",
+      "Videos uploaded today"
+    ],
+    "metrics": [
+      [
+        "Yesterday",
+        "38"
+      ],
+      [
+        "Month",
+        "940"
+      ]
+    ]
+  },
+  {
+    "id": "moments",
+    "title": "Special Moments",
+    "group": "apps",
+    "primary": [
+      "76",
+      "Special moments today"
+    ],
+    "metrics": [
+      [
+        "Yesterday",
+        "69"
+      ],
+      [
+        "Month",
+        "1,520"
+      ]
+    ]
+  },
+  {
+    "id": "errors",
+    "title": "System Errors",
+    "group": "apps",
+    "primary": [
+      "1",
+      "Errors today"
+    ],
+    "metrics": [
+      [
+        "Open",
+        "1",
+        "bad"
+      ],
+      [
+        "Resolved",
+        "3"
+      ]
+    ]
+  }
 ];
 const el=id=>document.getElementById(id);
 function node(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n}
-function renderCard(c){const b=node("button","tile");b.type="button";b.setAttribute("aria-label",c.title+" — view by franchise");const top=node("div","tile-top");top.append(node("span","",c.title),node("span","arrow","›"));const primary=node("div","primary");primary.append(node("strong",c.primary[2]||"",c.primary[0]),node("span","",c.primary[1]));const metrics=node("div","metrics");for(const [label,value,tone] of c.metrics){const row=node("div","metric");row.append(node("span","",label),node("span",tone||"",value));metrics.append(row)}b.append(top,primary,metrics);b.addEventListener("click",()=>openCategory(c.id));return b}
+function renderCard(c){const b=node("button","tile");b.type="button";b.dataset.group=c.group;b.setAttribute("aria-label",c.title+" — view by franchise");const top=node("div","tile-top");top.append(node("span","",c.title),node("span","arrow","›"));const primary=node("div","primary");primary.append(node("strong",c.primary[2]||"",c.primary[0]),node("span","",c.primary[1]));const metrics=node("div","metrics");for(const [label,value,tone] of c.metrics){const row=node("div","metric");row.append(node("span","",label),node("span",tone||"",value));metrics.append(row)}b.append(top,primary,metrics);b.addEventListener("click",()=>openCategory(c.id));return b}
 function renderDashboard(){el("dashboard").replaceChildren(...categories.map(renderCard))}
 let selected=null;let branch=null;
 function openCategory(id){selected=categories.find(c=>c.id===id);if(!selected)return;branch=null;el("dashboard").classList.add("hidden");el("toolbar").classList.add("hidden");el("detail").classList.add("active");renderDetail();el("back").focus()}
