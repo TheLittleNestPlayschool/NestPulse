@@ -69,6 +69,7 @@ header{min-height:44px;padding-bottom:8px}
 .auth-button{cursor:pointer;background:white;border:1px solid var(--border);border-radius:6px;padding:6px 9px;font-size:11px}.auth-button:hover{border-color:var(--teal)}
 .connection{font-size:11px;color:var(--muted);font-weight:600}.connection[data-state="ok"]{color:var(--teal)}.connection[data-state="error"]{color:var(--red)}
 
+.tile[data-group="finance"] .primary strong,.tile[data-id="adspend"] .primary strong,.tile[data-id="leadcost"] .primary strong{font-size:clamp(17px,2.6vh,27px);letter-spacing:-.65px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -101,17 +102,17 @@ const categories=[
     "title": "Branches",
     "group": "network",
     "primary": [
-      "18",
+      "—",
       "Active branches"
     ],
     "metrics": [
       [
-        "Opening soon",
-        "2"
+        "Opens ≤30 days",
+        "—"
       ],
       [
-        "Inactive",
-        "2",
+        "Other status",
+        "—",
         "warn"
       ]
     ]
@@ -121,38 +122,38 @@ const categories=[
     "title": "Enrollment",
     "group": "network",
     "primary": [
-      "624",
+      "—",
       "Active students"
     ],
     "metrics": [
       [
         "New today",
-        "+4",
+        "—",
         "good"
       ],
       [
         "Pullouts today",
-        "−1",
+        "—",
         "bad"
       ]
     ]
   },
   {
     "id": "occupancy",
-    "title": "Occupancy",
+    "title": "Weekly Occupancy",
     "group": "network",
     "primary": [
-      "57.8%",
-      "Occupancy"
+      "—",
+      "Seat-day occupancy"
     ],
     "metrics": [
       [
-        "Capacity",
-        "1,080"
+        "Weekly seat-days",
+        "—"
       ],
       [
-        "Available",
-        "456"
+        "Open seat-days",
+        "—"
       ]
     ]
   },
@@ -161,37 +162,37 @@ const categories=[
     "title": "Teachers",
     "group": "network",
     "primary": [
-      "42",
+      "—",
       "Active teachers"
     ],
     "metrics": [
       [
         "On duty",
-        "36"
+        "—"
       ],
       [
         "Absent",
-        "2",
+        "—",
         "warn"
       ]
     ]
   },
   {
     "id": "renewals",
-    "title": "Renewals",
+    "title": "Billing Due",
     "group": "network",
     "primary": [
-      "28",
-      "Renewals due"
+      "—",
+      "Students due / past due"
     ],
     "metrics": [
       [
         "Due today",
-        "4"
+        "—"
       ],
       [
-        "Overdue",
-        "6",
+        "Past due",
+        "—",
         "warn"
       ]
     ]
@@ -201,17 +202,17 @@ const categories=[
     "title": "Upcoming Starts",
     "group": "network",
     "primary": [
-      "12",
+      "—",
       "Upcoming starts"
     ],
     "metrics": [
       [
         "Today",
-        "3"
+        "—"
       ],
       [
         "Next 7 days",
-        "9"
+        "—"
       ]
     ]
   },
@@ -220,17 +221,17 @@ const categories=[
     "title": "Retention",
     "group": "network",
     "primary": [
-      "94%",
+      "—",
       "Monthly retention"
     ],
     "metrics": [
       [
         "Previous month",
-        "92%"
+        "—"
       ],
       [
         "Change",
-        "+2 pp",
+        "—",
         "good"
       ]
     ]
@@ -240,18 +241,18 @@ const categories=[
     "title": "Monthly Growth",
     "group": "network",
     "primary": [
-      "+32",
+      "—",
       "Net enrollment growth"
     ],
     "metrics": [
       [
-        "New",
-        "38",
+        "New this month",
+        "—",
         "good"
       ],
       [
         "Pullouts",
-        "6",
+        "—",
         "bad"
       ]
     ]
@@ -261,17 +262,17 @@ const categories=[
     "title": "Inquiries Today",
     "group": "sales",
     "primary": [
-      "62",
+      "—",
       "New inquiries today"
     ],
     "metrics": [
       [
         "Yesterday",
-        "54"
+        "—"
       ],
       [
         "Change",
-        "+14.8%",
+        "—",
         "good"
       ]
     ]
@@ -281,17 +282,17 @@ const categories=[
     "title": "Ad Spend Today",
     "group": "sales",
     "primary": [
-      "₱4,200",
-      "Today's ad spend"
+      "—",
+      "Recorded spend today"
     ],
     "metrics": [
       [
         "Month",
-        "₱84K"
+        "—"
       ],
       [
         "Budget today",
-        "₱4,500"
+        "—"
       ]
     ]
   },
@@ -300,17 +301,17 @@ const categories=[
     "title": "Cost / Inquiry",
     "group": "sales",
     "primary": [
-      "₱68",
-      "Cost per inquiry today"
+      "—",
+      "Recorded cost per inquiry"
     ],
     "metrics": [
       [
         "Yesterday",
-        "₱72"
+        "—"
       ],
       [
         "Month",
-        "₱70"
+        "—"
       ]
     ]
   },
@@ -319,38 +320,38 @@ const categories=[
     "title": "Follow-ups",
     "group": "sales",
     "primary": [
-      "24",
+      "—",
       "Due follow-ups"
     ],
     "metrics": [
       [
-        "Completed",
-        "36"
+        "Completed today",
+        "—"
       ],
       [
         "Overdue",
-        "8",
+        "—",
         "bad"
       ]
     ]
   },
   {
     "id": "awaiting",
-    "title": "Awaiting Reply",
+    "title": "Messenger Reply Queue",
     "group": "sales",
     "primary": [
-      "11",
-      "Inquiries awaiting reply"
+      "—",
+      "Recent unanswered inquiries"
     ],
     "metrics": [
       [
-        "Overdue",
-        "3",
+        "Waiting >24h",
+        "—",
         "bad"
       ],
       [
         "New today",
-        "8"
+        "—"
       ]
     ]
   },
@@ -359,36 +360,36 @@ const categories=[
     "title": "Free Trials",
     "group": "sales",
     "primary": [
-      "28",
+      "—",
       "Scheduled trials"
     ],
     "metrics": [
       [
         "Completed",
-        "16"
+        "—"
       ],
       [
         "Upcoming",
-        "12"
+        "—"
       ]
     ]
   },
   {
     "id": "adconversion",
-    "title": "Ad Enrollments",
+    "title": "Journey Enrollments",
     "group": "sales",
     "primary": [
-      "7",
-      "Trial conversions"
+      "—",
+      "Enrollments today"
     ],
     "metrics": [
       [
         "Month",
-        "38"
+        "—"
       ],
       [
         "Cost/enroll.",
-        "₱2,211"
+        "—"
       ]
     ]
   },
@@ -397,17 +398,17 @@ const categories=[
     "title": "Conversion Rate",
     "group": "sales",
     "primary": [
-      "12.5%",
-      "Inquiry conversion rate"
+      "—",
+      "Inquiry cohort conversion"
     ],
     "metrics": [
       [
-        "Trial conversion",
-        "43.8%"
+        "Trial cohort conversion",
+        "—"
       ],
       [
         "Period",
-        "Month"
+        "—"
       ]
     ]
   },
@@ -416,17 +417,17 @@ const categories=[
     "title": "Attendance",
     "group": "operations",
     "primary": [
-      "91%",
-      "Attendance today"
+      "—",
+      "Recorded attendance rate"
     ],
     "metrics": [
       [
         "Expected",
-        "312"
+        "—"
       ],
       [
         "Present",
-        "284"
+        "—"
       ]
     ]
   },
@@ -435,17 +436,17 @@ const categories=[
     "title": "Present",
     "group": "operations",
     "primary": [
-      "284",
-      "Students present today"
+      "—",
+      "Present entries today"
     ],
     "metrics": [
       [
         "Expected",
-        "312"
+        "—"
       ],
       [
         "Drop-ins",
-        "6"
+        "—"
       ]
     ]
   },
@@ -454,17 +455,17 @@ const categories=[
     "title": "Absent",
     "group": "operations",
     "primary": [
-      "28",
-      "Students absent today"
+      "—",
+      "Absent entries today"
     ],
     "metrics": [
       [
         "Rate",
-        "9%"
+        "—"
       ],
       [
         "Yesterday",
-        "25"
+        "—"
       ]
     ]
   },
@@ -473,55 +474,55 @@ const categories=[
     "title": "Sessions Today",
     "group": "operations",
     "primary": [
-      "54",
-      "Scheduled sessions"
+      "—",
+      "Scheduled classes"
     ],
     "metrics": [
       [
-        "Completed",
-        "36"
+        "Recorded",
+        "—"
       ],
       [
         "In progress",
-        "6"
+        "—"
       ]
     ]
   },
   {
     "id": "completed",
-    "title": "Sessions Completed",
+    "title": "Sessions Recorded",
     "group": "operations",
     "primary": [
-      "36",
-      "Completed sessions"
+      "—",
+      "Class records today"
     ],
     "metrics": [
       [
         "Scheduled",
-        "54"
+        "—"
       ],
       [
         "Remaining",
-        "18"
+        "—"
       ]
     ]
   },
   {
     "id": "reports",
-    "title": "Reports Due",
+    "title": "Attendance Reports Due",
     "group": "operations",
     "primary": [
-      "4",
-      "Outstanding reports"
+      "—",
+      "Elapsed classes unrecorded"
     ],
     "metrics": [
       [
-        "Completed",
-        "32"
+        "Recorded",
+        "—"
       ],
       [
-        "Expected",
-        "36"
+        "Elapsed",
+        "—"
       ]
     ]
   },
@@ -530,17 +531,17 @@ const categories=[
     "title": "Teacher Absences",
     "group": "operations",
     "primary": [
-      "2",
+      "—",
       "Teachers absent today"
     ],
     "metrics": [
       [
         "Active",
-        "42"
+        "—"
       ],
       [
         "Rate",
-        "4.8%"
+        "—"
       ]
     ]
   },
@@ -549,36 +550,36 @@ const categories=[
     "title": "Drop-ins",
     "group": "operations",
     "primary": [
-      "6",
+      "—",
       "Drop-ins today"
     ],
     "metrics": [
       [
         "Yesterday",
-        "4"
+        "—"
       ],
       [
         "Month",
-        "48"
+        "—"
       ]
     ]
   },
   {
     "id": "revenue",
-    "title": "Tuition Revenue",
+    "title": "Recorded Collections",
     "group": "finance",
     "primary": [
-      "₱2.8M",
-      "Tuition revenue this month"
+      "—",
+      "Receipts this month"
     ],
     "metrics": [
       [
         "Today",
-        "₱85K"
+        "—"
       ],
       [
         "Previous month",
-        "₱2.6M"
+        "—"
       ]
     ]
   },
@@ -587,17 +588,17 @@ const categories=[
     "title": "Tuition Outstanding",
     "group": "finance",
     "primary": [
-      "₱124K",
-      "Outstanding tuition"
+      "—",
+      "Positive student balances"
     ],
     "metrics": [
       [
         "Overdue",
-        "₱78K"
+        "—"
       ],
       [
         "Families",
-        "23"
+        "—"
       ]
     ]
   },
@@ -606,17 +607,17 @@ const categories=[
     "title": "Royalties Collected",
     "group": "finance",
     "primary": [
-      "₱224K",
+      "—",
       "Royalties collected"
     ],
     "metrics": [
       [
         "Outstanding",
-        "₱12K"
+        "—"
       ],
       [
         "Month",
-        "₱224K"
+        "—"
       ]
     ]
   },
@@ -625,17 +626,17 @@ const categories=[
     "title": "Royalties Due",
     "group": "finance",
     "primary": [
-      "₱12K",
+      "—",
       "Outstanding royalties"
     ],
     "metrics": [
       [
         "Branches",
-        "3"
+        "—"
       ],
       [
         "Overdue",
-        "₱8K"
+        "—"
       ]
     ]
   },
@@ -644,17 +645,17 @@ const categories=[
     "title": "Maintenance Fees",
     "group": "finance",
     "primary": [
-      "₱54K",
+      "—",
       "Maintenance collected"
     ],
     "metrics": [
       [
         "Outstanding",
-        "₱6K"
+        "—"
       ],
       [
         "Branches due",
-        "2"
+        "—"
       ]
     ]
   },
@@ -663,17 +664,17 @@ const categories=[
     "title": "Ad Costs · Month",
     "group": "finance",
     "primary": [
-      "₱84K",
-      "Ad costs this month"
+      "—",
+      "Recorded monthly ad spend"
     ],
     "metrics": [
       [
         "Today",
-        "₱4,200"
+        "—"
       ],
       [
         "Prior month",
-        "₱79K"
+        "—"
       ]
     ]
   },
@@ -682,17 +683,17 @@ const categories=[
     "title": "Collections Today",
     "group": "finance",
     "primary": [
-      "₱85K",
-      "Payments received today"
+      "—",
+      "Recorded receipts today"
     ],
     "metrics": [
       [
         "Receipts",
-        "24"
+        "—"
       ],
       [
         "Pending",
-        "3",
+        "—",
         "warn"
       ]
     ]
@@ -702,17 +703,17 @@ const categories=[
     "title": "Overdue Fees",
     "group": "finance",
     "primary": [
-      "23",
-      "Families with overdue fees"
+      "—",
+      "Families with overdue balances"
     ],
     "metrics": [
       [
         "Amount",
-        "₱78K"
+        "—"
       ],
       [
         "Due today",
-        "4"
+        "—"
       ]
     ]
   },
@@ -721,17 +722,17 @@ const categories=[
     "title": "NestGuide",
     "group": "apps",
     "primary": [
-      "38",
-      "Active teachers on NestGuide"
+      "—",
+      "Active teachers today"
     ],
     "metrics": [
       [
         "Today",
-        "38"
+        "—"
       ],
       [
-        "Inactive",
-        "4",
+        "No use today",
+        "—",
         "warn"
       ]
     ]
@@ -741,17 +742,17 @@ const categories=[
     "title": "NestHub",
     "group": "apps",
     "primary": [
-      "14",
-      "Active franchise users"
+      "—",
+      "Active users today"
     ],
     "metrics": [
       [
         "Today",
-        "14"
+        "—"
       ],
       [
-        "Inactive branches",
-        "2",
+        "Branches no use",
+        "—",
         "warn"
       ]
     ]
@@ -761,17 +762,17 @@ const categories=[
     "title": "NestHome",
     "group": "apps",
     "primary": [
-      "216",
-      "Active parents on NestHome"
+      "—",
+      "Active parent accounts"
     ],
     "metrics": [
       [
         "Today",
-        "216"
+        "—"
       ],
       [
         "Yesterday",
-        "198"
+        "—"
       ]
     ]
   },
@@ -780,17 +781,17 @@ const categories=[
     "title": "Ads Journey",
     "group": "apps",
     "primary": [
-      "5",
-      "Active administrators"
+      "—",
+      "Active admins today"
     ],
     "metrics": [
       [
         "Today",
-        "5"
+        "—"
       ],
       [
         "Yesterday",
-        "4"
+        "—"
       ]
     ]
   },
@@ -799,17 +800,17 @@ const categories=[
     "title": "Photos",
     "group": "apps",
     "primary": [
-      "386",
-      "Photos uploaded today"
+      "—",
+      "Unique photo uploads"
     ],
     "metrics": [
       [
         "Yesterday",
-        "342"
+        "—"
       ],
       [
         "Month",
-        "8,420"
+        "—"
       ]
     ]
   },
@@ -818,17 +819,17 @@ const categories=[
     "title": "Videos",
     "group": "apps",
     "primary": [
-      "42",
-      "Videos uploaded today"
+      "—",
+      "Unique video uploads"
     ],
     "metrics": [
       [
         "Yesterday",
-        "38"
+        "—"
       ],
       [
         "Month",
-        "940"
+        "—"
       ]
     ]
   },
@@ -837,50 +838,82 @@ const categories=[
     "title": "Special Moments",
     "group": "apps",
     "primary": [
-      "76",
-      "Special moments today"
+      "—",
+      "Child moments recorded"
     ],
     "metrics": [
       [
         "Yesterday",
-        "69"
+        "—"
       ],
       [
         "Month",
-        "1,520"
+        "—"
       ]
     ]
   },
   {
     "id": "errors",
-    "title": "System Errors",
+    "title": "Recorded App Errors",
     "group": "apps",
     "primary": [
-      "1",
-      "Errors today"
+      "—",
+      "Recorded errors today"
     ],
     "metrics": [
       [
         "Open",
-        "1",
+        "—",
         "bad"
       ],
       [
         "Resolved",
-        "3"
+        "—"
       ]
     ]
   }
 ];
 const el=id=>document.getElementById(id);
 function node(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n}
-function renderCard(c){const b=node("button","tile");b.type="button";b.dataset.group=c.group;b.dataset.id=c.id;b.setAttribute("aria-label",c.title+" — view by franchise");const top=node("div","tile-top");top.append(node("span","",c.title),node("span","arrow","›"));const primary=node("div","primary");primary.append(node("strong",c.primary[2]||"",c.primary[0]),node("span","",c.primary[1]));const metrics=node("div","metrics");for(const [label,value,tone] of c.metrics){const row=node("div","metric");row.append(node("span","",label),node("span",tone||"",value));metrics.append(row)}b.append(top,primary,metrics);b.addEventListener("click",()=>openCategory(c.id));return b}
+const metricNotes={"occupancy":"Weekly capacity is physical class seat-days, not enrollment options. Partial enrollments count on their actual days. Unmatched session assignments are excluded.","branches":"Active is the franchise status; opens soon includes non-active branches with an opening date in the next 30 days.","enrollments":"Active students and enrollments are based on student records. Withdrawal dates are not tracked yet.","teachers":"Active teachers are recorded teacher accounts; attendance is not yet recorded.","renewals":"Active students whose next billing date is due or past due, not confirmed renewal payments.","retention":"Historical enrollment and withdrawal records are needed to calculate retention.","growth":"New enrollments are recorded; net growth requires withdrawal dates.","adspend":"Recorded daily marketing data; unavailable if there is no valid recorded spend.","leadcost":"Calculated from recorded spend and canonical inquiries when inquiry branch-days have spend records; not paid-ad attribution.","awaiting":"Open sales inquiries with the latest recorded Messenger message inbound, from this or the previous month. Waiting >24h measures time since inbound message.","adconversion":"Enrollments recorded in Ads Journey, not necessarily attributed to paid advertising.","conversionrate":"Month-to-date inquiry and completed-trial cohorts converted to enrollment; not lifetime conversion.","attendance":"Present divided by present plus absent entries; expected is scheduled active roster today.","presence":"Attendance entries are deduplicated by date, student and class; drop-in classification is not yet verified.","sessions":"In progress is based on the timetable; recorded means a class attendance record exists.","completed":"A class attendance record exists for each counted scheduled class. This is not proof every roster entry is finalized.","reports":"Scheduled classes past their end time without a class attendance record; not a separate report workflow.","revenue":"Positive recorded receipts, including unprocessed receipts. These are not audited revenue.","receivables":"Positive active student balances; overdue means next billing date before today.","royalty":"Requires actual royalty payment records.","royaltydue":"Requires a royalty obligations and payments ledger.","maintenance":"Requires maintenance obligations and payment records.","collections":"Positive receipt amounts recorded today; pending receipts are unprocessed.","overduefees":"Distinct parent IDs with overdue positive balances; missing parent IDs are excluded.","nestguide":"Distinct active teacher IDs with recorded usage today, not live logged-in presence.","nesthub":"Distinct user IDs with recorded usage today; active branches without recorded usage are shown.","nesthome":"Distinct accounts with recorded usage, not live logged-in users.","adsjourney":"Distinct administrators with recorded usage; not available by franchise.","photos":"Unique nondeleted media_group_id uploads, not one copy per tagged child; ungrouped records excluded.","videos":"Unique nondeleted media_group_id uploads, not one copy per tagged child; ungrouped records excluded.","moments":"Active child moment records created during the period; shared moments can create multiple child records.","errors":"Recorded technical events only; incident tracking and resolution are not available.","dropins":"Drop-in source values are not verified yet.","teacherabsence":"Teacher attendance is not yet tracked.","adcosts":"Only recorded marketing spend, not advertising invoice reconciliation."};
+function renderCard(c){const b=node("button","tile");if(metricNotes[c.id])b.title=metricNotes[c.id];b.type="button";b.dataset.group=c.group;b.dataset.id=c.id;b.setAttribute("aria-label",c.title+" — view by franchise");const top=node("div","tile-top");top.append(node("span","",c.title),node("span","arrow","›"));const primary=node("div","primary");primary.append(node("strong",c.primary[2]||"",c.primary[0]),node("span","",c.primary[1]));const metrics=node("div","metrics");for(const [label,value,tone] of c.metrics){const row=node("div","metric");row.append(node("span","",label),node("span",tone||"",value));metrics.append(row)}b.append(top,primary,metrics);b.addEventListener("click",()=>openCategory(c.id));return b}
 function renderDashboard(){el("dashboard").replaceChildren(...categories.map(renderCard))}
-let selected=null;let branch=null;
+let selected=null;let branch=null;let franchiseData=[];
 function openCategory(id){selected=categories.find(c=>c.id===id);if(!selected)return;branch=null;el("dashboard").classList.add("hidden");el("toolbar").classList.add("hidden");el("detail").classList.add("active");renderDetail();el("back").focus()}
-function renderDetailSummary(){const c=selected;const fields=[[c.primary[1],c.primary[0],c.primary[2]],...c.metrics];el("summary").replaceChildren(...fields.map(([label,value,tone])=>{const card=node("div","summary-item");card.append(node("strong",tone||"",branch?"—":value),node("span","",label));return card}));}
-function renderDetail(){const c=selected;el("detail-title").textContent=c.title+(branch?" · "+branch:" · All franchises");const fields=[[c.primary[1],c.primary[0],c.primary[2]],...c.metrics];renderDetailSummary();const panel=el("table-panel");panel.replaceChildren();if(branch){panel.append(node("div","empty","Franchise details and historical comparisons will appear here when this category's API is connected."));return}panel.append(node("div","table-caption","Franchise breakdown · Awaiting API"));const table=node("table");const head=node("thead");const hr=node("tr");for(const label of ["Franchise",...fields.map(f=>f[0])])hr.append(node("th","",label));head.append(hr);const body=node("tbody");for(const name of []){const r=node("tr");const nameCell=node("td");const b=node("button","",name);b.type="button";b.addEventListener("click",()=>{branch=name;renderDetail();el("back").focus()});nameCell.append(b);r.append(nameCell);for(const field of fields)r.append(node("td","","—"));body.append(r)}table.append(head,body);panel.append(table,node("div","empty","Franchise-level data will be available when the drill-down endpoint is connected."))}
-function goBack(){if(branch){branch=null;renderDetail();return}selected=null;el("detail").classList.remove("active");el("dashboard").classList.remove("hidden");el("toolbar").classList.remove("hidden");el("dashboard").querySelector("button")?.focus()}
+function renderDetailSummary(){
+ const c=selected;if(!c)return;
+ const selectedBranch=branch===null?null:franchiseData.find(b=>b.id===branch);
+ const values=selectedBranch?formatCard(c.id,selectedBranch.cards[c.id]):[c.primary[0],...c.metrics.map(m=>m[1])];
+ const fields=[[c.primary[1],values[0],c.primary[2]],...c.metrics.map((m,i)=>[m[0],values[i+1],m[2]])];
+ el("summary").replaceChildren(...fields.map(([label,value,tone])=>{const card=node("div","summary-item");card.append(node("strong",tone||"",value),node("span","",label));return card}));
+}
+function renderDetail(){
+ const c=selected;if(!c)return;
+ const chosen=branch===null?null:franchiseData.find(b=>b.id===branch);
+ if(branch!==null&&!chosen)branch=null;
+ el("detail-title").textContent=c.title+(chosen?" · "+chosen.name:" · All franchises");
+ renderDetailSummary();
+ const panel=el("table-panel");panel.replaceChildren();
+ if(metricNotes[c.id])panel.append(node("div","table-caption",metricNotes[c.id]));
+ if(!franchiseData.length){panel.append(node("div","empty","Franchise figures will appear after the consolidated API is published."));return;}
+ const table=node("table"),head=node("thead"),hr=node("tr"),body=node("tbody");
+ const headerLabels=chosen?["Metric","Value","Supporting","Supporting"]:["Franchise",c.primary[1],...c.metrics.map(m=>m[0])];
+ for(const label of headerLabels)hr.append(node("th","",label));head.append(hr);
+ if(chosen){
+   for(const cc of categories.filter(x=>x.group===c.group)){
+     const values=formatCard(cc.id,chosen.cards[cc.id]),r=node("tr");
+     r.append(node("td","",cc.title),node("td","",values[0]),node("td","",cc.metrics[0][0]+": "+values[1]),node("td","",cc.metrics[1][0]+": "+values[2]));body.append(r);
+   }
+ }else{
+   for(const f of franchiseData){
+     const values=formatCard(c.id,f.cards[c.id]),r=node("tr"),nameCell=node("td"),b=node("button","",f.name);
+     b.type="button";b.title=f.status;b.addEventListener("click",()=>{branch=f.id;renderDetail();el("back").focus()});
+     nameCell.append(b);r.append(nameCell);for(const val of values)r.append(node("td","",val));body.append(r);
+   }
+ }
+ table.append(head,body);panel.append(table);
+}
+function goBack(){if(branch!==null){branch=null;renderDetail();return}selected=null;el("detail").classList.remove("active");el("dashboard").classList.remove("hidden");el("toolbar").classList.remove("hidden");el("dashboard").querySelector("button")?.focus()}
 el("back").addEventListener("click",goBack);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&selected)goBack()});
 function updateClock(){const now=new Date();el("clock").textContent=new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit",hour12:true}).format(now)+" PHT";el("date").textContent=new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",dateStyle:"full"}).format(now)}
 
@@ -961,26 +994,53 @@ function applySnapshot(next,highlight){
    if(highlight)showChange(c.id,tone);
    if(selected===c)detailChanged=true;
  }
- if(detailChanged)renderDetailSummary();
+ if(detailChanged&&selected)renderDetailSummary();
 }
 function cloneCards(){return categories.map(c=>({...c,primary:[...c.primary],metrics:c.metrics.map(m=>[...m])}));}
 
 function emptySnapshot(){
  return cloneCards().map(c=>({...c,primary:["—",c.primary[1],c.primary[2]],metrics:c.metrics.map(m=>[m[0],"—",m[2]])}));
 }
+const moneyFields={adspend:[0,1,2],leadcost:[0,1,2],adconversion:[2],revenue:[0,1,2],receivables:[0,1],royalty:[0,1,2],royaltydue:[0,2],maintenance:[0,1],adcosts:[0,1,2],collections:[0],overduefees:[1]};
+const percentFields={occupancy:[0],retention:[0,1],inquiries:[2],conversionrate:[0,1],attendance:[0],absences:[1],teacherabsence:[2]};
+function formatCard(id,values){
+ if(!Array.isArray(values)||values.length!==3)throw new Error("Invalid card "+id);
+ return values.map((v,i)=>{
+   if(v===null)return "—";
+   if(id==="conversionrate"&&i===2&&v==="MTD")return v;
+   if(typeof v!=="number"||!Number.isFinite(v))throw new Error("Invalid value "+id);
+   const s=v.toLocaleString("en-PH",{maximumFractionDigits:2});
+   if(moneyFields[id]?.includes(i))return "₱"+s;
+   if(percentFields[id]?.includes(i))return (id==="inquiries"&&v>0?"+":"")+s+"%";
+   if(id==="retention"&&i===2)return (v>0?"+":"")+s+" pp";
+   if(id==="enrollment"&&i===1&&v>0||id==="growth"&&i===0&&v>0)return "+"+s;
+   if(id==="enrollment"&&i===2&&v>0)return "−"+s;
+   return s;
+ });
+}
+function validateCardMap(map){
+ if(!map||typeof map!=="object")throw new Error("Missing cards");
+ for(const c of categories)formatCard(c.id,map[c.id]);
+}
 function snapshotFromApi(payload){
  if(!payload||typeof payload!=="object"||!payload.network||!payload.enrollment)throw new Error("Invalid summary response");
- for(const value of [payload.network.active_branches,payload.enrollment.active_students,payload.enrollment.new_today])if(!Number.isFinite(value)||value<0)throw new Error("Missing or invalid required summary count");
- // All known card definitions remain present. Unconnected metrics are unavailable, not zero.
+ if(payload.cards!==undefined){
+   validateCardMap(payload.cards);
+   if(!Array.isArray(payload.franchises))throw new Error("Missing franchise breakdown");
+   const ids=new Set();
+   for(const f of payload.franchises){
+     if(!Number.isInteger(f.id)||f.id<=0||ids.has(f.id)||typeof f.name!=="string")throw new Error("Invalid franchise");
+     ids.add(f.id);validateCardMap(f.cards);
+   }
+   const next=cloneCards().map(c=>{const v=formatCard(c.id,payload.cards[c.id]);c.primary[0]=v[0];c.metrics.forEach((m,i)=>m[1]=v[i+1]);return c;});
+   return {next,franchises:payload.franchises};
+ }
+ // Compatible with the currently published two-card endpoint.
+ for(const value of [payload.network.active_branches,payload.enrollment.active_students,payload.enrollment.new_today])if(!Number.isFinite(value)||value<0)throw new Error("Missing required summary count");
  const next=emptySnapshot(),byId=new Map(next.map(c=>[c.id,c]));
- const fmt=(value,style)=>{if(value===null||value===undefined)return "—";if(typeof value!=="number"||!Number.isFinite(value))throw new Error("Invalid numeric metric");const n=value.toLocaleString("en-PH");return style==="plus"&&value>0?"+"+n:style==="minus"&&value>0?"−"+n:n};
- const set=(id,value,style)=>{byId.get(id).primary[0]=fmt(value,style)};
- const support=(id,label,value,style)=>{const m=byId.get(id).metrics.find(m=>m[0]===label);if(m)m[1]=fmt(value,style)};
- set("branches",payload.network.active_branches);
- set("enrollment",payload.enrollment.active_students);
- support("enrollment","New today",payload.enrollment.new_today,"plus");
- support("enrollment","Pullouts today",payload.enrollment.pullouts_today,"minus");
- return next;
+ const values={branches:[payload.network.active_branches,null,null],enrollment:[payload.enrollment.active_students,payload.enrollment.new_today,payload.enrollment.pullouts_today??null]};
+ for(const [id,raw] of Object.entries(values)){const v=formatCard(id,raw),c=byId.get(id);c.primary[0]=v[0];c.metrics.forEach((m,i)=>m[1]=v[i+1]);}
+ return {next,franchises:[]};
 }
 function updateRefreshState(state,message){
  el("refresh-state").dataset.state=state;el("refresh-text").textContent=message;
@@ -1003,8 +1063,8 @@ async function refreshDashboard(){
  try{
    const payload=await requestJson(SUMMARY_API,{headers:{Accept:"application/json",Authorization:"Bearer "+token}},requestController);
    if(epoch!==generation)return;
-   const next=snapshotFromApi(payload);
-   applySnapshot(next,hasSnapshot);hasSnapshot=true;lastUpdated=new Date();
+   const {next,franchises}=snapshotFromApi(payload);
+   franchiseData=franchises;applySnapshot(next,hasSnapshot);if(selected)renderDetail();hasSnapshot=true;lastUpdated=new Date();
    updateRefreshState("ok","Last updated "+lastUpdatedLabel()+" PHT");
  }catch(error){
    if(epoch!==generation)return;
@@ -1015,7 +1075,7 @@ async function refreshDashboard(){
 function showLogin(message=""){
  generation++;clearInterval(refreshTimer);refreshTimer=null;requestController?.abort();requestController=null;inFlight=false;
  token="";try{sessionStorage.removeItem(TOKEN_KEY)}catch{}
- hasSnapshot=false;lastUpdated=null;
+ hasSnapshot=false;lastUpdated=null;franchiseData=[];
  for(const id of highlightTimers.keys())clearTimeout(highlightTimers.get(id));highlightTimers.clear();
  for(const card of cards.values())card.classList.remove(...pulseClasses);
  applySnapshot(emptySnapshot(),false);
