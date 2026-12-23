@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b29">
+<title>NestPulse · Head Office</title>
+<style>
+:root{color-scheme:dark;--bg:#101923;--panel:#182532;--border:#2a3948;--ink:#edf3f7;--muted:#91a5b7;--teal:#59d5b1;--amber:#f3bf65;--red:#ff8d92;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);height:100dvh;overflow:hidden}button{font:inherit;color:inherit}button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column;padding:clamp(8px,1vw,18px);gap:10px;max-width:1920px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;border-bottom:1px solid var(--border);padding:0 2px 10px}
+.identity{display:flex;align-items:center;gap:11px;min-width:0}.logo{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;background:#173f3b;border:1px solid #34675d;border-radius:10px;color:var(--teal)}.logo svg{width:27px;height:27px}
+h1{font-size:23px;line-height:1.1;letter-spacing:-.8px;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap}.header-right{display:flex;align-items:center;gap:15px;white-space:nowrap;font-size:12px;color:var(--muted)}.demo{border:1px solid #69532d;border-radius:5px;padding:5px 8px;color:var(--amber);background:#332a1c;font-size:10px;font-weight:650;letter-spacing:.5px}
+.toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:26px}.scope{font-weight:650;font-size:13px}.date{font-size:11px;color:var(--muted)}
+.dashboard{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
+.tile{appearance:none;text-align:left;min-width:0;min-height:0;display:flex;flex-direction:column;gap:clamp(3px,.6vh,8px);padding:clamp(8px,1vw,16px);background:var(--panel);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:background .15s,border-color .15s;overflow:hidden}.tile:hover{background:#203344;border-color:#527d80}
+.tile-top{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:clamp(11px,1vw,15px);font-weight:650;white-space:nowrap}.arrow{color:var(--muted);font-size:16px}.primary{display:flex;align-items:baseline;gap:8px;min-height:0}.primary strong{font-size:clamp(23px,3.6vh,36px);font-weight:650;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums}.primary span{font-size:clamp(10px,.85vw,12px);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.metrics{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;min-height:0;padding-top:3px;border-top:1px solid var(--border)}.metric{display:flex;align-items:center;justify-content:space-between;gap:6px;line-height:1.12;font-size:clamp(10px,.9vw,13px);min-height:0}.metric span:first-child{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.metric span:last-child{font-weight:620;font-variant-numeric:tabular-nums;white-space:nowrap}.good{color:var(--teal)}.warn{color:var(--amber)}.bad{color:var(--red)}
+footer{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--muted);min-height:13px}.detail{display:none;flex:1;min-height:0;flex-direction:column;gap:12px}.detail.active{display:flex}.back{background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:7px 12px;cursor:pointer}.back:hover{border-color:var(--teal)}.detail-top{display:flex;align-items:center;gap:12px}.detail-top h2{margin:0;font-size:20px}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px}.summary-item{border:1px solid var(--border);background:var(--panel);border-radius:8px;padding:12px}.summary-item strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.summary-item span{font-size:11px;color:var(--muted)}.table-panel{flex:1;min-height:0;border:1px solid var(--border);border-radius:9px;background:var(--panel);display:flex;flex-direction:column;overflow:auto}.table-caption{padding:12px 15px;color:var(--muted);font-size:12px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:550}td button{background:none;border:none;padding:0;color:var(--teal);text-align:left;cursor:pointer}td button:hover{text-decoration:underline}.empty{padding:18px;color:var(--muted);font-size:13px}.hidden{display:none!important}
+@media(max-height:730px) and (min-width:841px){.app{gap:6px;padding:8px}.dashboard{gap:7px}.tile{gap:3px;padding:7px 10px}.metric{font-size:11px}.primary strong{font-size:25px}header{min-height:42px;padding-bottom:5px}.logo{width:34px;height:34px}.toolbar{min-height:18px}}
+@media(max-width:840px){body{height:auto;min-height:100dvh;overflow:auto}.app{min-height:100dvh}.dashboard{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(178px,auto)}.tile{padding:12px;gap:7px}.primary strong{font-size:30px}.header-right{gap:6px}.header-right .clock{display:none}.detail{min-height:75vh}.tile-top{font-size:13px}.metric{font-size:12px}.table-panel{min-height:200px}}
+@media(max-width:430px){.app{padding:7px}.dashboard{gap:6px}.tile{padding:9px}.tile-top{font-size:11px}.primary{gap:5px}.primary strong{font-size:25px}.primary span{font-size:10px}.metric{font-size:10px}.sub{font-size:10px}.demo{font-size:9px}.identity{gap:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="identity"><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h6l4-9 5 16 4-7h7"/><path opacity=".4" d="M3 5h26M3 27h26"/></svg></div><div><h1>NestPulse</h1><div class="sub">The Little Nest Playschool · Head Office</div></div></div><div class="header-right"><span id="clock" class="clock"></span><span class="demo">DESIGN PREVIEW · NO LIVE DATA</span></div></header>
+<div class="toolbar" id="toolbar"><span class="scope">Network overview</span><span class="date" id="date"></span></div>
+<main class="dashboard" id="dashboard" aria-label="Network dashboard"></main>
+<section class="detail" id="detail" aria-label="Dashboard detail"><div class="detail-top"><button class="back" id="back" type="button">← Back</button><h2 id="detail-title"></h2></div><div class="summary" id="summary"></div><div class="table-panel" id="table-panel"></div></section>
+<footer><span>Read-only dashboard</span><span>Xano · Awaiting API connection</span></footer>
+</div>
+<script>
+"use strict";
+// Design-only fixtures. Never replace unavailable live data with these values.
+const categories=[
+{id:"network",title:"Network",primary:["18","Active branches"],metrics:[["Active students","624"],["Active teachers","42"],["Opening soon","2"]]},
+{id:"capacity",title:"Capacity & Occupancy",primary:["57.8%","Occupancy","warn"],metrics:[["Total capacity","1,080"],["Assigned","624"],["Available","456"]]},
+{id:"enrollment",title:"Enrollment",primary:["624","Active students"],metrics:[["New today","4","good"],["New this week","12"],["New this month","38"],["Withdrawals month","6","warn"],["Net growth","+32","good"]]},
+{id:"advertising",title:"Advertising",primary:["62","Inquiries today"],metrics:[["Spend today","₱4,200"],["Cost / inquiry","₱68"],["Month spend","₱84,000"],["Cost / enrollment","₱2,211"]]},
+{id:"sales",title:"Sales Journey",primary:["24","Follow-ups due","warn"],metrics:[["New inquiries","62"],["Awaiting response","11"],["Overdue","8","bad"],["Enrolled this month","38","good"],["Conversion rate","12.5%"]]},
+{id:"trials",title:"Free Trials",primary:["28","Scheduled"],metrics:[["Completed","16"],["Converted","7","good"],["Conversion rate","43.8%"],["Upcoming","12"]]},
+{id:"attendance",title:"Attendance",primary:["91%","Attendance today","good"],metrics:[["Expected","312"],["Present","284"],["Absent","28","warn"]]},
+{id:"sessions",title:"Sessions & Reports",primary:["54","Scheduled today"],metrics:[["Completed","36"],["In progress","6"],["Reports completed","32"],["Reports outstanding","4","warn"],["Active teachers","36"]]},
+{id:"learning",title:"Learning & Media",primary:["76","Special moments"],metrics:[["Photos uploaded","386"],["Videos uploaded","42"],["Learning records","284"],["Sessions documented","32"]]},
+{id:"finance",title:"Financial",primary:["₱2.8M","Tuition revenue"],metrics:[["Outstanding tuition","₱124K","warn"],["Royalties collected","₱224K"],["Outstanding royalties","₱12K","warn"],["Maintenance collected","₱54K"],["Outstanding maintenance","₱6K","warn"]]},
+{id:"usage",title:"Application Usage",primary:["273","Active users today"],metrics:[["NestGuide","38"],["NestHub","14"],["NestHome","216"],["Ads Journey","5"],["Inactive branches","2","warn"]]},
+{id:"alerts",title:"Alerts",primary:["7","Attention required","bad"],metrics:[["Low occupancy","4","warn"],["Inactive branches","2","warn"],["System errors","1","bad"]]}
+];
+const el=id=>document.getElementById(id);
+function node(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n}
+function renderCard(c){const b=node("button","tile");b.type="button";b.setAttribute("aria-label",c.title+" — view by franchise");const top=node("div","tile-top");top.append(node("span","",c.title),node("span","arrow","›"));const primary=node("div","primary");primary.append(node("strong",c.primary[2]||"",c.primary[0]),node("span","",c.primary[1]));const metrics=node("div","metrics");for(const [label,value,tone] of c.metrics){const row=node("div","metric");row.append(node("span","",label),node("span",tone||"",value));metrics.append(row)}b.append(top,primary,metrics);b.addEventListener("click",()=>openCategory(c.id));return b}
+function renderDashboard(){el("dashboard").replaceChildren(...categories.map(renderCard))}
+let selected=null;let branch=null;
+function openCategory(id){selected=categories.find(c=>c.id===id);if(!selected)return;branch=null;el("dashboard").classList.add("hidden");el("toolbar").classList.add("hidden");el("detail").classList.add("active");renderDetail();el("back").focus()}
+function renderDetail(){const c=selected;el("detail-title").textContent=c.title+(branch?" · "+branch:" · All franchises");const fields=[[c.primary[1],c.primary[0],c.primary[2]],...c.metrics];el("summary").replaceChildren(...fields.map(([label,value,tone])=>{const card=node("div","summary-item");card.append(node("strong",tone||"",branch?"—":value),node("span","",label));return card}));const panel=el("table-panel");panel.replaceChildren();if(branch){panel.append(node("div","empty","Franchise details and historical comparisons will appear here when this category's API is connected."));return}panel.append(node("div","table-caption","Franchise breakdown · Example rows, awaiting data"));const table=node("table");const head=node("thead");const hr=node("tr");for(const label of ["Franchise",...fields.map(f=>f[0])])hr.append(node("th","",label));head.append(hr);const body=node("tbody");for(const name of ["Example franchise A","Example franchise B","Example franchise C"]){const r=node("tr");const nameCell=node("td");const b=node("button","",name);b.type="button";b.addEventListener("click",()=>{branch=name;renderDetail();el("back").focus()});nameCell.append(b);r.append(nameCell);for(const field of fields)r.append(node("td","","—"));body.append(r)}table.append(head,body);panel.append(table)}
+function goBack(){if(branch){branch=null;renderDetail();return}selected=null;el("detail").classList.remove("active");el("dashboard").classList.remove("hidden");el("toolbar").classList.remove("hidden");el("dashboard").querySelector("button")?.focus()}
+el("back").addEventListener("click",goBack);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&selected)goBack()});
+function updateClock(){const now=new Date();el("clock").textContent=new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit",hour12:true}).format(now)+" PHT";el("date").textContent=new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",dateStyle:"full"}).format(now)}
+renderDashboard();updateClock();setInterval(updateClock,1000);
+</script>
+</body>
+</html>
