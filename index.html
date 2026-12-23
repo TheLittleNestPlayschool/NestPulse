@@ -60,15 +60,37 @@ header{min-height:44px;padding-bottom:8px}
 .refresh-state[data-state="error"] .refresh-dot{background:#cf5867}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
 
+
+.login-shell{min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#e6f4f0,var(--bg) 65%)}
+.login-card{width:min(390px,100%);padding:28px;background:var(--panel);border:1px solid var(--border);border-radius:16px;box-shadow:0 12px 40px #152a4011}
+.login-card .identity{margin-bottom:24px}.login-card h1{font-size:26px}
+.login-form{display:grid;gap:8px}.login-form label{font-size:12px;font-weight:650;margin-top:6px}.login-form input{width:100%;font:inherit;color:var(--ink);background:#f8fafc;border:1px solid #d1dce5;border-radius:8px;padding:11px 12px;outline:none}.login-form input:focus{border-color:var(--teal);box-shadow:0 0 0 2px #147c6320}
+.login-button{margin-top:10px;cursor:pointer;font-weight:650;background:#147c63;color:white;border:0;border-radius:8px;padding:12px}.login-button:disabled{opacity:.6;cursor:wait}.login-error{min-height:18px;margin:3px 0 0;color:var(--red);font-size:12px}
+.auth-button{cursor:pointer;background:white;border:1px solid var(--border);border-radius:6px;padding:6px 9px;font-size:11px}.auth-button:hover{border-color:var(--teal)}
+.connection{font-size:11px;color:var(--muted);font-weight:600}.connection[data-state="ok"]{color:var(--teal)}.connection[data-state="error"]{color:var(--red)}
+
 </style>
 </head>
 <body>
-<div class="app">
-<header><div class="identity"><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h6l4-9 5 16 4-7h7"/><path opacity=".4" d="M3 5h26M3 27h26"/></svg></div><div><h1>NestPulse</h1><div class="sub">The Little Nest Playschool · Head Office</div></div></div><div class="header-right"><span id="clock" class="clock"></span><span class="demo">DESIGN PREVIEW · NO LIVE DATA</span></div></header>
+<section id="login-shell" class="login-shell" aria-label="Sign in to NestPulse">
+ <div class="login-card">
+  <div class="identity"><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h6l4-9 5 16 4-7h7"/></svg></div><div><h1>NestPulse</h1><div class="sub">The Little Nest Playschool · Head Office</div></div></div>
+  <form id="login-form" class="login-form">
+   <label for="login-email">Email</label>
+   <input type="email" id="login-email" autocomplete="username" required>
+   <label for="login-password">Password</label>
+   <input type="password" id="login-password" autocomplete="current-password" required>
+   <button id="login-button" class="login-button" type="submit">Sign in</button>
+   <p id="login-error" class="login-error" role="alert"></p>
+  </form>
+ </div>
+</section>
+<div id="app" class="app hidden">
+<header><div class="identity"><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h6l4-9 5 16 4-7h7"/><path opacity=".4" d="M3 5h26M3 27h26"/></svg></div><div><h1>NestPulse</h1><div class="sub">The Little Nest Playschool · Head Office</div></div></div><div class="header-right"><span id="clock" class="clock"></span><span id="connection" class="connection" data-state="loading">Connecting…</span><button id="logout" class="auth-button" type="button">Sign out</button></div></header>
 <div class="toolbar" id="toolbar"><span class="scope">Network overview · 40 metrics</span><span class="date" id="date"></span></div>
 <main class="dashboard" id="dashboard" aria-label="Network dashboard"></main>
 <section class="detail" id="detail" aria-label="Dashboard detail"><div class="detail-top"><button class="back" id="back" type="button">← Back</button><h2 id="detail-title"></h2></div><div class="summary" id="summary"></div><div class="table-panel" id="table-panel"></div></section>
-<footer><span>Read-only dashboard · Refresh every 30 seconds</span><span id="refresh-state" class="refresh-state" role="status" aria-live="polite" data-state="loading"><span class="refresh-dot" aria-hidden="true"></span><span id="refresh-text">Preparing preview…</span></span></footer>
+<footer><span>Read-only dashboard · Refresh every 30 seconds</span><span id="refresh-state" class="refresh-state" role="status" aria-live="polite" data-state="loading"><span class="refresh-dot" aria-hidden="true"></span><span id="refresh-text">Connecting to Xano…</span></span></footer>
 </div>
 <script>
 "use strict";
@@ -857,26 +879,20 @@ function renderDashboard(){el("dashboard").replaceChildren(...categories.map(ren
 let selected=null;let branch=null;
 function openCategory(id){selected=categories.find(c=>c.id===id);if(!selected)return;branch=null;el("dashboard").classList.add("hidden");el("toolbar").classList.add("hidden");el("detail").classList.add("active");renderDetail();el("back").focus()}
 function renderDetailSummary(){const c=selected;const fields=[[c.primary[1],c.primary[0],c.primary[2]],...c.metrics];el("summary").replaceChildren(...fields.map(([label,value,tone])=>{const card=node("div","summary-item");card.append(node("strong",tone||"",branch?"—":value),node("span","",label));return card}));}
-function renderDetail(){const c=selected;el("detail-title").textContent=c.title+(branch?" · "+branch:" · All franchises");const fields=[[c.primary[1],c.primary[0],c.primary[2]],...c.metrics];renderDetailSummary();const panel=el("table-panel");panel.replaceChildren();if(branch){panel.append(node("div","empty","Franchise details and historical comparisons will appear here when this category's API is connected."));return}panel.append(node("div","table-caption","Franchise breakdown · Example rows, awaiting data"));const table=node("table");const head=node("thead");const hr=node("tr");for(const label of ["Franchise",...fields.map(f=>f[0])])hr.append(node("th","",label));head.append(hr);const body=node("tbody");for(const name of ["Example franchise A","Example franchise B","Example franchise C"]){const r=node("tr");const nameCell=node("td");const b=node("button","",name);b.type="button";b.addEventListener("click",()=>{branch=name;renderDetail();el("back").focus()});nameCell.append(b);r.append(nameCell);for(const field of fields)r.append(node("td","","—"));body.append(r)}table.append(head,body);panel.append(table)}
+function renderDetail(){const c=selected;el("detail-title").textContent=c.title+(branch?" · "+branch:" · All franchises");const fields=[[c.primary[1],c.primary[0],c.primary[2]],...c.metrics];renderDetailSummary();const panel=el("table-panel");panel.replaceChildren();if(branch){panel.append(node("div","empty","Franchise details and historical comparisons will appear here when this category's API is connected."));return}panel.append(node("div","table-caption","Franchise breakdown · Awaiting API"));const table=node("table");const head=node("thead");const hr=node("tr");for(const label of ["Franchise",...fields.map(f=>f[0])])hr.append(node("th","",label));head.append(hr);const body=node("tbody");for(const name of []){const r=node("tr");const nameCell=node("td");const b=node("button","",name);b.type="button";b.addEventListener("click",()=>{branch=name;renderDetail();el("back").focus()});nameCell.append(b);r.append(nameCell);for(const field of fields)r.append(node("td","","—"));body.append(r)}table.append(head,body);panel.append(table,node("div","empty","Franchise-level data will be available when the drill-down endpoint is connected."))}
 function goBack(){if(branch){branch=null;renderDetail();return}selected=null;el("detail").classList.remove("active");el("dashboard").classList.remove("hidden");el("toolbar").classList.remove("hidden");el("dashboard").querySelector("button")?.focus()}
 el("back").addEventListener("click",goBack);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&selected)goBack()});
 function updateClock(){const now=new Date();el("clock").textContent=new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit",hour12:true}).format(now)+" PHT";el("date").textContent=new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",dateStyle:"full"}).format(now)}
 
-/* One dashboard refresh loop. The endpoint remains blank until the authenticated
-   Xano dashboard API is ready. Preview changes are simulated, never live. */
-const SUMMARY_API = "";
-const REFRESH_MS = 30000;
-const HIGHLIGHT_MS = 5000;
-const TIMEOUT_MS = 15000;
-const preview = !SUMMARY_API;
-const cards = new Map();
-const highlightTimers = new Map();
-const pulseClasses = ["pulse-good","pulse-bad","pulse-neutral","pulse-warn"];
-let lastUpdated = null;
-let inFlight = false;
-let hasSnapshot = false;
-let demoTick = 0;
 
+/* NestPulse uses the existing ad_user login and one consolidated summary endpoint. */
+const SUMMARY_API="https://x58r-xped-p4y6.n7e.xano.io/api:bh5l0bO8/np_dashboard_summary";
+const LOGIN_API="https://x58r-xped-p4y6.n7e.xano.io/api:0Ddhs4dT/ad_journey_login";
+const TOKEN_KEY="nestpulse_token";
+const REFRESH_MS=30000,HIGHLIGHT_MS=5000,TIMEOUT_MS=15000;
+const cards=new Map(),highlightTimers=new Map();
+const pulseClasses=["pulse-good","pulse-bad","pulse-neutral","pulse-warn"];
+let lastUpdated=null,inFlight=false,hasSnapshot=false,token="",generation=0,refreshTimer=null,requestController=null;
 function displayedNumber(value) {
   const match = String(value).trim().replace(/[₱,%]/g,"").replace(/−/g,"-").match(/^([+-]?\d+(?:\.\d+)?)\s*([KMB])?$/i);
   if(!match)return null;
@@ -948,80 +964,88 @@ function applySnapshot(next,highlight){
  if(detailChanged)renderDetailSummary();
 }
 function cloneCards(){return categories.map(c=>({...c,primary:[...c.primary],metrics:c.metrics.map(m=>[...m])}));}
-function previewSnapshot(){
- const snapshot=cloneCards(),byId=new Map(snapshot.map(c=>[c.id,c]));
- const set=(id,value)=>{byId.get(id).primary[0]=String(value)};
- const get=id=>displayedNumber(byId.get(id).primary[0]);
- const support=(id,label,value)=>{const m=byId.get(id).metrics.find(m=>m[0]===label);if(m)m[1]=String(value)};
- const read=(id,label)=>displayedNumber(byId.get(id).metrics.find(m=>m[0]===label)[1]);
- const fmt=n=>n.toLocaleString("en-PH");
- // Simulated examples exercise each of the four highlight types.
- switch(demoTick++%4){
-   case 0:{
-     const count=get("enrollment")+1,newToday=read("enrollment","New today")+1;
-     set("enrollment",fmt(count));support("enrollment","New today","+"+newToday);
-     set("occupancy",(count/1080*100).toFixed(1)+"%");support("occupancy","Available",fmt(1080-count));
-     set("growth","+"+(get("growth")+1));support("growth","New",read("growth","New")+1);
-     break;
-   }
-   case 1:{
-     set("photos",fmt(get("photos")+4));support("photos","Month",fmt(read("photos","Month")+4));
-     set("moments",fmt(get("moments")+1));support("moments","Month",fmt(read("moments","Month")+1));
-     break;
-   }
-   case 2:{
-     set("followups",get("followups")+1);support("followups","Overdue",read("followups","Overdue")+1);
-     break;
-   }
-   case 3:{
-     set("errors",get("errors")+1);support("errors","Open",read("errors","Open")+1);
-     break;
-   }
- }
- return snapshot;
+
+function emptySnapshot(){
+ return cloneCards().map(c=>({...c,primary:["—",c.primary[1],c.primary[2]],metrics:c.metrics.map(m=>[m[0],"—",m[2]])}));
+}
+function snapshotFromApi(payload){
+ if(!payload||typeof payload!=="object"||!payload.network||!payload.enrollment)throw new Error("Invalid summary response");
+ for(const value of [payload.network.active_branches,payload.enrollment.active_students,payload.enrollment.new_today])if(!Number.isFinite(value)||value<0)throw new Error("Missing or invalid required summary count");
+ // All known card definitions remain present. Unconnected metrics are unavailable, not zero.
+ const next=emptySnapshot(),byId=new Map(next.map(c=>[c.id,c]));
+ const fmt=(value,style)=>{if(value===null||value===undefined)return "—";if(typeof value!=="number"||!Number.isFinite(value))throw new Error("Invalid numeric metric");const n=value.toLocaleString("en-PH");return style==="plus"&&value>0?"+"+n:style==="minus"&&value>0?"−"+n:n};
+ const set=(id,value,style)=>{byId.get(id).primary[0]=fmt(value,style)};
+ const support=(id,label,value,style)=>{const m=byId.get(id).metrics.find(m=>m[0]===label);if(m)m[1]=fmt(value,style)};
+ set("branches",payload.network.active_branches);
+ set("enrollment",payload.enrollment.active_students);
+ support("enrollment","New today",payload.enrollment.new_today,"plus");
+ support("enrollment","Pullouts today",payload.enrollment.pullouts_today,"minus");
+ return next;
 }
 function updateRefreshState(state,message){
- el("refresh-state").dataset.state=state;
- el("refresh-text").textContent=message;
+ el("refresh-state").dataset.state=state;el("refresh-text").textContent=message;
+ el("connection").dataset.state=state;el("connection").textContent=state==="ok"?"Connected":state==="error"?"Connection issue":"Updating…";
 }
-function lastUpdatedLabel(){
- return lastUpdated?new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(lastUpdated):"Not yet updated";
-}
-async function fetchLiveSnapshot(){
- // The final authenticated request and response adapter will be wired during Xano integration.
- const controller=new AbortController();
+function lastUpdatedLabel(){return lastUpdated?new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(lastUpdated):"Not yet updated"}
+async function requestJson(url,options={},controller=new AbortController()){
  const timeout=setTimeout(()=>controller.abort(),TIMEOUT_MS);
  try{
-   const response=await fetch(SUMMARY_API,{signal:controller.signal,cache:"no-store",credentials:"same-origin",headers:{Accept:"application/json"}});
-   if(!response.ok)throw new Error("HTTP "+response.status);
-   const payload=await response.json();
-   return payload.cards;
+   const response=await fetch(url,{...options,signal:controller.signal,cache:"no-store",credentials:"omit"});
+   let payload;try{payload=await response.json()}catch{payload=null}
+   if(!response.ok){const error=new Error("HTTP "+response.status);error.status=response.status;throw error}
+   return payload;
  }finally{clearTimeout(timeout)}
 }
 async function refreshDashboard(){
- if(inFlight)return;
- inFlight=true;
- updateRefreshState("loading",(preview?"Preview":"Dashboard")+" · Updating…");
+ if(!token||inFlight)return;
+ const epoch=generation;inFlight=true;requestController=new AbortController();
+ updateRefreshState("loading","Updating…"+(lastUpdated?" Last updated "+lastUpdatedLabel()+" PHT":""));
  try{
-   const next=preview?(hasSnapshot?previewSnapshot():cloneCards()):await fetchLiveSnapshot();
-   applySnapshot(next,hasSnapshot);
-   hasSnapshot=true;
-   lastUpdated=new Date();
-   updateRefreshState("ok",(preview?"Preview updated":"Last updated")+" "+lastUpdatedLabel()+" PHT");
+   const payload=await requestJson(SUMMARY_API,{headers:{Accept:"application/json",Authorization:"Bearer "+token}},requestController);
+   if(epoch!==generation)return;
+   const next=snapshotFromApi(payload);
+   applySnapshot(next,hasSnapshot);hasSnapshot=true;lastUpdated=new Date();
+   updateRefreshState("ok","Last updated "+lastUpdatedLabel()+" PHT");
  }catch(error){
-   console.error("NestPulse refresh failed",error);
+   if(epoch!==generation)return;
+   if(error.status===401||error.status===403){showLogin("Session expired or access denied. Please sign in again.");return}
    updateRefreshState("error","Refresh failed · "+(lastUpdated?"Last updated "+lastUpdatedLabel()+" PHT":"No data received"));
- }finally{inFlight=false}
+ }finally{if(epoch===generation){inFlight=false;requestController=null}}
 }
-if(!preview){
- for(const c of categories){c.primary[0]="—";c.metrics.forEach(m=>m[1]="—");}
+function showLogin(message=""){
+ generation++;clearInterval(refreshTimer);refreshTimer=null;requestController?.abort();requestController=null;inFlight=false;
+ token="";try{sessionStorage.removeItem(TOKEN_KEY)}catch{}
+ hasSnapshot=false;lastUpdated=null;
+ for(const id of highlightTimers.keys())clearTimeout(highlightTimers.get(id));highlightTimers.clear();
+ for(const card of cards.values())card.classList.remove(...pulseClasses);
+ applySnapshot(emptySnapshot(),false);
+ if(selected){branch=null;selected=null;el("detail").classList.remove("active");el("dashboard").classList.remove("hidden");el("toolbar").classList.remove("hidden")}
+ el("app").classList.add("hidden");el("login-shell").classList.remove("hidden");
+ el("login-password").value="";el("login-error").textContent=message;
 }
+function showApp(authToken){
+ generation++;token=authToken;try{sessionStorage.setItem(TOKEN_KEY,token)}catch{}
+ el("login-shell").classList.add("hidden");el("app").classList.remove("hidden");el("login-error").textContent="";
+ clearInterval(refreshTimer);refreshDashboard();refreshTimer=setInterval(refreshDashboard,REFRESH_MS);
+}
+el("login-form").addEventListener("submit",async event=>{
+ event.preventDefault();const button=el("login-button");if(button.disabled)return;
+ button.disabled=true;button.textContent="Signing in…";el("login-error").textContent="";
+ try{
+   const data=await requestJson(LOGIN_API,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({email:el("login-email").value.trim(),password:el("login-password").value})});
+   const authToken=data?.authToken||data?.auth_token||data?.token;
+   if(typeof authToken!=="string"||!authToken)throw new Error("Missing token");
+   el("login-password").value="";showApp(authToken);
+ }catch(error){el("login-error").textContent=error.status===400||error.status===401||error.status===403?"Incorrect email or password, or access unavailable.":"Unable to sign in. Please try again."}
+ finally{button.disabled=false;button.textContent="Sign in"}
+});
+el("logout").addEventListener("click",()=>showLogin());
+for(const c of categories){c.primary[0]="—";c.metrics.forEach(m=>m[1]="—")}
 renderDashboard();
 for(const card of el("dashboard").querySelectorAll(".tile"))cards.set(card.dataset.id,card);
-updateClock();
-setInterval(updateClock,1000);
-refreshDashboard();
-setInterval(refreshDashboard,REFRESH_MS);
+updateClock();setInterval(updateClock,1000);
+let savedToken="";try{savedToken=sessionStorage.getItem(TOKEN_KEY)||""}catch{}
+if(savedToken)showApp(savedToken);
 
 </script>
 </body>
