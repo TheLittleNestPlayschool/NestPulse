@@ -46,6 +46,20 @@ header{min-height:44px;padding-bottom:8px}
 @media(max-width:840px){.dashboard{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(112px,auto)}.tile{padding:8px;gap:6px}.tile-top{font-size:12px}.primary strong{font-size:26px}.metric{font-size:10px}}
 @media(max-width:540px){.dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.tile-top{font-size:12px}.metric{font-size:11px}}
 
+
+/* Changes are shown briefly without shifting the card grid. */
+.tile{transition:background-color .65s ease,border-color .65s ease,box-shadow .65s ease}
+.tile.pulse-good{background:#e0f6e9;border-color:#46a871;box-shadow:0 0 0 1px #46a871}
+.tile.pulse-bad{background:#fde8e9;border-color:#d15a68;box-shadow:0 0 0 1px #d15a68}
+.tile.pulse-neutral{background:#e4f1ff;border-color:#6b9cd2;box-shadow:0 0 0 1px #6b9cd2}
+.tile.pulse-warn{background:#fff2d6;border-color:#d6a34b;box-shadow:0 0 0 1px #d6a34b}
+.refresh-state{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.refresh-dot{width:7px;height:7px;border-radius:50%;background:#91a5b7;flex-shrink:0}
+.refresh-state[data-state="ok"] .refresh-dot{background:#359b74}
+.refresh-state[data-state="loading"] .refresh-dot{background:#548ac5}
+.refresh-state[data-state="error"] .refresh-dot{background:#cf5867}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+
 </style>
 </head>
 <body>
@@ -54,7 +68,7 @@ header{min-height:44px;padding-bottom:8px}
 <div class="toolbar" id="toolbar"><span class="scope">Network overview · 40 metrics</span><span class="date" id="date"></span></div>
 <main class="dashboard" id="dashboard" aria-label="Network dashboard"></main>
 <section class="detail" id="detail" aria-label="Dashboard detail"><div class="detail-top"><button class="back" id="back" type="button">← Back</button><h2 id="detail-title"></h2></div><div class="summary" id="summary"></div><div class="table-panel" id="table-panel"></div></section>
-<footer><span>Read-only dashboard</span><span>Xano · Awaiting API connection</span></footer>
+<footer><span>Read-only dashboard · Refresh every 30 seconds</span><span id="refresh-state" class="refresh-state" role="status" aria-live="polite" data-state="loading"><span class="refresh-dot" aria-hidden="true"></span><span id="refresh-text">Preparing preview…</span></span></footer>
 </div>
 <script>
 "use strict";
@@ -838,15 +852,177 @@ const categories=[
 ];
 const el=id=>document.getElementById(id);
 function node(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n}
-function renderCard(c){const b=node("button","tile");b.type="button";b.dataset.group=c.group;b.setAttribute("aria-label",c.title+" — view by franchise");const top=node("div","tile-top");top.append(node("span","",c.title),node("span","arrow","›"));const primary=node("div","primary");primary.append(node("strong",c.primary[2]||"",c.primary[0]),node("span","",c.primary[1]));const metrics=node("div","metrics");for(const [label,value,tone] of c.metrics){const row=node("div","metric");row.append(node("span","",label),node("span",tone||"",value));metrics.append(row)}b.append(top,primary,metrics);b.addEventListener("click",()=>openCategory(c.id));return b}
+function renderCard(c){const b=node("button","tile");b.type="button";b.dataset.group=c.group;b.dataset.id=c.id;b.setAttribute("aria-label",c.title+" — view by franchise");const top=node("div","tile-top");top.append(node("span","",c.title),node("span","arrow","›"));const primary=node("div","primary");primary.append(node("strong",c.primary[2]||"",c.primary[0]),node("span","",c.primary[1]));const metrics=node("div","metrics");for(const [label,value,tone] of c.metrics){const row=node("div","metric");row.append(node("span","",label),node("span",tone||"",value));metrics.append(row)}b.append(top,primary,metrics);b.addEventListener("click",()=>openCategory(c.id));return b}
 function renderDashboard(){el("dashboard").replaceChildren(...categories.map(renderCard))}
 let selected=null;let branch=null;
 function openCategory(id){selected=categories.find(c=>c.id===id);if(!selected)return;branch=null;el("dashboard").classList.add("hidden");el("toolbar").classList.add("hidden");el("detail").classList.add("active");renderDetail();el("back").focus()}
-function renderDetail(){const c=selected;el("detail-title").textContent=c.title+(branch?" · "+branch:" · All franchises");const fields=[[c.primary[1],c.primary[0],c.primary[2]],...c.metrics];el("summary").replaceChildren(...fields.map(([label,value,tone])=>{const card=node("div","summary-item");card.append(node("strong",tone||"",branch?"—":value),node("span","",label));return card}));const panel=el("table-panel");panel.replaceChildren();if(branch){panel.append(node("div","empty","Franchise details and historical comparisons will appear here when this category's API is connected."));return}panel.append(node("div","table-caption","Franchise breakdown · Example rows, awaiting data"));const table=node("table");const head=node("thead");const hr=node("tr");for(const label of ["Franchise",...fields.map(f=>f[0])])hr.append(node("th","",label));head.append(hr);const body=node("tbody");for(const name of ["Example franchise A","Example franchise B","Example franchise C"]){const r=node("tr");const nameCell=node("td");const b=node("button","",name);b.type="button";b.addEventListener("click",()=>{branch=name;renderDetail();el("back").focus()});nameCell.append(b);r.append(nameCell);for(const field of fields)r.append(node("td","","—"));body.append(r)}table.append(head,body);panel.append(table)}
+function renderDetailSummary(){const c=selected;const fields=[[c.primary[1],c.primary[0],c.primary[2]],...c.metrics];el("summary").replaceChildren(...fields.map(([label,value,tone])=>{const card=node("div","summary-item");card.append(node("strong",tone||"",branch?"—":value),node("span","",label));return card}));}
+function renderDetail(){const c=selected;el("detail-title").textContent=c.title+(branch?" · "+branch:" · All franchises");const fields=[[c.primary[1],c.primary[0],c.primary[2]],...c.metrics];renderDetailSummary();const panel=el("table-panel");panel.replaceChildren();if(branch){panel.append(node("div","empty","Franchise details and historical comparisons will appear here when this category's API is connected."));return}panel.append(node("div","table-caption","Franchise breakdown · Example rows, awaiting data"));const table=node("table");const head=node("thead");const hr=node("tr");for(const label of ["Franchise",...fields.map(f=>f[0])])hr.append(node("th","",label));head.append(hr);const body=node("tbody");for(const name of ["Example franchise A","Example franchise B","Example franchise C"]){const r=node("tr");const nameCell=node("td");const b=node("button","",name);b.type="button";b.addEventListener("click",()=>{branch=name;renderDetail();el("back").focus()});nameCell.append(b);r.append(nameCell);for(const field of fields)r.append(node("td","","—"));body.append(r)}table.append(head,body);panel.append(table)}
 function goBack(){if(branch){branch=null;renderDetail();return}selected=null;el("detail").classList.remove("active");el("dashboard").classList.remove("hidden");el("toolbar").classList.remove("hidden");el("dashboard").querySelector("button")?.focus()}
 el("back").addEventListener("click",goBack);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&selected)goBack()});
 function updateClock(){const now=new Date();el("clock").textContent=new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit",hour12:true}).format(now)+" PHT";el("date").textContent=new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",dateStyle:"full"}).format(now)}
-renderDashboard();updateClock();setInterval(updateClock,1000);
+
+/* One dashboard refresh loop. The endpoint remains blank until the authenticated
+   Xano dashboard API is ready. Preview changes are simulated, never live. */
+const SUMMARY_API = "";
+const REFRESH_MS = 30000;
+const HIGHLIGHT_MS = 5000;
+const TIMEOUT_MS = 15000;
+const preview = !SUMMARY_API;
+const cards = new Map();
+const highlightTimers = new Map();
+const pulseClasses = ["pulse-good","pulse-bad","pulse-neutral","pulse-warn"];
+let lastUpdated = null;
+let inFlight = false;
+let hasSnapshot = false;
+let demoTick = 0;
+
+function displayedNumber(value) {
+  const match = String(value).trim().replace(/[₱,%]/g,"").replace(/−/g,"-").match(/^([+-]?\d+(?:\.\d+)?)\s*([KMB])?$/i);
+  if(!match)return null;
+  return Number(match[1])*({K:1000,M:1000000,B:1000000000}[match[2]?.toUpperCase()]||1);
+}
+const primaryPolicy = {
+ enrollment:"higher",occupancy:"higher",retention:"higher",growth:"higher",
+ adconversion:"higher",conversionrate:"higher",attendance:"higher",presence:"higher",
+ completed:"higher",royalty:"higher",revenue:"higher",collections:"higher",
+ absences:"lower",teacherabsence:"lower",leadcost:"lower",overduefees:"lower",errors:"lower",
+ reports:"attention",awaiting:"attention",followups:"attention",royaltydue:"attention",receivables:"attention",renewals:"neutral"
+};
+function metricPolicy(label){
+ if(/^(Overdue|Absent|Absences|Outstanding(?: tuition)?|Inactive(?: branches)?|Branches due|Open|Pending|Families due)$/i.test(label))return "attention";
+ if(/^(Pullouts(?: today)?)$/i.test(label))return "pullouts";
+ if(/^(New today|New|Completed|Present|Resolved|Conversion rate|Trial conversion|Change)$/i.test(label))return "higher";
+ if(/^(Cost\/enroll\.)$/i.test(label))return "lower";
+ return "neutral";
+}
+function fieldChange(before,after,policy){
+ if(String(before)===String(after))return null;
+ const a=displayedNumber(before),b=displayedNumber(after);
+ if(a===null||b===null||a===b)return "neutral";
+ if(policy==="pullouts")return Math.abs(b)>Math.abs(a)?"bad":"good";
+ if(policy==="higher")return b>a?"good":"bad";
+ if(policy==="lower")return b<a?"good":"bad";
+ if(policy==="attention")return b>a?"warn":"good";
+ return "neutral";
+}
+function changedTone(old,next){
+ const changes=[fieldChange(old.primary[0],next.primary[0],primaryPolicy[old.id]||"neutral")];
+ for(let i=0;i<old.metrics.length;i++){
+   changes.push(fieldChange(old.metrics[i][1],next.metrics[i][1],metricPolicy(old.metrics[i][0])));
+ }
+ return ["bad","warn","good","neutral"].find(t=>changes.includes(t))||null;
+}
+function showChange(id,tone){
+ const card=cards.get(id);if(!card)return;
+ clearTimeout(highlightTimers.get(id));
+ card.classList.remove(...pulseClasses);
+ card.classList.add("pulse-"+tone);
+ highlightTimers.set(id,setTimeout(()=>{card.classList.remove(...pulseClasses);highlightTimers.delete(id)},HIGHLIGHT_MS));
+}
+function applySnapshot(next,highlight){
+ // Validate all values before applying anything. A partial response cannot erase the dashboard.
+ if(!Array.isArray(next)||next.length!==categories.length)throw new Error("Incomplete dashboard snapshot");
+ const byId=new Map(next.map(c=>[c.id,c]));
+ for(const c of categories){
+   const n=byId.get(c.id);
+   if(!n||!Array.isArray(n.primary)||n.primary[1]!==c.primary[1]||
+      !Array.isArray(n.metrics)||n.metrics.length!==c.metrics.length||
+      !n.metrics.every((m,i)=>Array.isArray(m)&&m[0]===c.metrics[i][0]&&typeof m[1]==="string")||
+      typeof n.primary[0]!=="string")throw new Error("Invalid dashboard snapshot: "+c.id);
+ }
+ let detailChanged=false;
+ for(const c of categories){
+   const n=byId.get(c.id),tone=changedTone(c,n);
+   if(!tone)continue;
+   c.primary[0]=n.primary[0];
+   c.metrics.forEach((m,i)=>{m[1]=n.metrics[i][1]});
+   const card=cards.get(c.id);
+   if(card){
+     card.querySelector(".primary strong").textContent=c.primary[0];
+     card.querySelectorAll(".metric span:last-child").forEach((span,i)=>{span.textContent=c.metrics[i][1]});
+   }
+   if(highlight)showChange(c.id,tone);
+   if(selected===c)detailChanged=true;
+ }
+ if(detailChanged)renderDetailSummary();
+}
+function cloneCards(){return categories.map(c=>({...c,primary:[...c.primary],metrics:c.metrics.map(m=>[...m])}));}
+function previewSnapshot(){
+ const snapshot=cloneCards(),byId=new Map(snapshot.map(c=>[c.id,c]));
+ const set=(id,value)=>{byId.get(id).primary[0]=String(value)};
+ const get=id=>displayedNumber(byId.get(id).primary[0]);
+ const support=(id,label,value)=>{const m=byId.get(id).metrics.find(m=>m[0]===label);if(m)m[1]=String(value)};
+ const read=(id,label)=>displayedNumber(byId.get(id).metrics.find(m=>m[0]===label)[1]);
+ const fmt=n=>n.toLocaleString("en-PH");
+ // Simulated examples exercise each of the four highlight types.
+ switch(demoTick++%4){
+   case 0:{
+     const count=get("enrollment")+1,newToday=read("enrollment","New today")+1;
+     set("enrollment",fmt(count));support("enrollment","New today","+"+newToday);
+     set("occupancy",(count/1080*100).toFixed(1)+"%");support("occupancy","Available",fmt(1080-count));
+     set("growth","+"+(get("growth")+1));support("growth","New",read("growth","New")+1);
+     break;
+   }
+   case 1:{
+     set("photos",fmt(get("photos")+4));support("photos","Month",fmt(read("photos","Month")+4));
+     set("moments",fmt(get("moments")+1));support("moments","Month",fmt(read("moments","Month")+1));
+     break;
+   }
+   case 2:{
+     set("followups",get("followups")+1);support("followups","Overdue",read("followups","Overdue")+1);
+     break;
+   }
+   case 3:{
+     set("errors",get("errors")+1);support("errors","Open",read("errors","Open")+1);
+     break;
+   }
+ }
+ return snapshot;
+}
+function updateRefreshState(state,message){
+ el("refresh-state").dataset.state=state;
+ el("refresh-text").textContent=message;
+}
+function lastUpdatedLabel(){
+ return lastUpdated?new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(lastUpdated):"Not yet updated";
+}
+async function fetchLiveSnapshot(){
+ // The final authenticated request and response adapter will be wired during Xano integration.
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),TIMEOUT_MS);
+ try{
+   const response=await fetch(SUMMARY_API,{signal:controller.signal,cache:"no-store",credentials:"same-origin",headers:{Accept:"application/json"}});
+   if(!response.ok)throw new Error("HTTP "+response.status);
+   const payload=await response.json();
+   return payload.cards;
+ }finally{clearTimeout(timeout)}
+}
+async function refreshDashboard(){
+ if(inFlight)return;
+ inFlight=true;
+ updateRefreshState("loading",(preview?"Preview":"Dashboard")+" · Updating…");
+ try{
+   const next=preview?(hasSnapshot?previewSnapshot():cloneCards()):await fetchLiveSnapshot();
+   applySnapshot(next,hasSnapshot);
+   hasSnapshot=true;
+   lastUpdated=new Date();
+   updateRefreshState("ok",(preview?"Preview updated":"Last updated")+" "+lastUpdatedLabel()+" PHT");
+ }catch(error){
+   console.error("NestPulse refresh failed",error);
+   updateRefreshState("error","Refresh failed · "+(lastUpdated?"Last updated "+lastUpdatedLabel()+" PHT":"No data received"));
+ }finally{inFlight=false}
+}
+if(!preview){
+ for(const c of categories){c.primary[0]="—";c.metrics.forEach(m=>m[1]="—");}
+}
+renderDashboard();
+for(const card of el("dashboard").querySelectorAll(".tile"))cards.set(card.dataset.id,card);
+updateClock();
+setInterval(updateClock,1000);
+refreshDashboard();
+setInterval(refreshDashboard,REFRESH_MS);
+
 </script>
 </body>
 </html>
