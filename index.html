@@ -894,6 +894,7 @@ function renderDetail(){
  el("detail-title").textContent=c.title+(chosen?" · "+chosen.name:" · All franchises");
  renderDetailSummary();
  const panel=el("table-panel");panel.replaceChildren();
+ if(scopeKeys.has(c.id))panel.append(node("div","table-caption","Active NestGuide branches with current enrollment"));
  if(metricNotes[c.id])panel.append(node("div","table-caption",metricNotes[c.id]));
  if(!franchiseData.length){panel.append(node("div","empty","Franchise figures will appear after the consolidated API is published."));return;}
  const table=node("table"),head=node("thead"),hr=node("tr"),body=node("tbody");
@@ -906,6 +907,8 @@ function renderDetail(){
    }
  }else{
    for(const f of franchiseData){
+     if(scopeKeys.has(c.id)&&!f.is_onboarded)continue;
+     if(scopeKeys.size&&c.id==="branches"&&f.status!=="active")continue;
      const values=formatCard(c.id,f.cards[c.id]),r=node("tr"),nameCell=node("td"),b=node("button","",f.name);
      b.type="button";b.title=f.status;b.addEventListener("click",()=>{branch=f.id;renderDetail();el("back").focus()});
      nameCell.append(b);r.append(nameCell);for(const val of values)r.append(node("td","",val));body.append(r);
@@ -1022,6 +1025,19 @@ function validateCardMap(map){
  if(!map||typeof map!=="object")throw new Error("Missing cards");
  for(const c of categories)formatCard(c.id,map[c.id]);
 }
+function updateScope(payload){
+ const v3=payload.version===3;
+ const c=categories.find(x=>x.id==="branches");
+ const labels=v3?["Operating","Onboarded","Awaiting onboarding"]:["Active branches","Opens ≤30 days","Other status"];
+ c.primary[1]=labels[0];c.metrics.forEach((m,i)=>m[0]=labels[i+1]);
+ metricNotes.branches=v3?"Active franchises excluding training locations. Onboarded means NestGuide is in use and enrollment is current.":"Active branches by status";
+ const tile=cards.get("branches");
+ tile.title=metricNotes.branches;
+ tile.querySelector(".primary span").textContent=labels[0];
+ tile.querySelectorAll(".metric span:first-child").forEach((s,i)=>s.textContent=labels[i+1]);
+ scopeKeys=new Set(v3?payload.operational_keys:[]);
+}
+let scopeKeys=new Set();
 function snapshotFromApi(payload){
  if(!payload||typeof payload!=="object"||!payload.network||!payload.enrollment)throw new Error("Invalid summary response");
  if(payload.cards!==undefined){
@@ -1032,12 +1048,13 @@ function snapshotFromApi(payload){
      if(!Number.isInteger(f.id)||f.id<=0||ids.has(f.id)||typeof f.name!=="string")throw new Error("Invalid franchise");
      ids.add(f.id);validateCardMap(f.cards);
    }
+   updateScope(payload);
    const next=cloneCards().map(c=>{const v=formatCard(c.id,payload.cards[c.id]);c.primary[0]=v[0];c.metrics.forEach((m,i)=>m[1]=v[i+1]);return c;});
    return {next,franchises:payload.franchises};
  }
  // Compatible with the currently published two-card endpoint.
  for(const value of [payload.network.active_branches,payload.enrollment.active_students,payload.enrollment.new_today])if(!Number.isFinite(value)||value<0)throw new Error("Missing required summary count");
- const next=emptySnapshot(),byId=new Map(next.map(c=>[c.id,c]));
+ updateScope(payload);const next=emptySnapshot(),byId=new Map(next.map(c=>[c.id,c]));
  const values={branches:[payload.network.active_branches,null,null],enrollment:[payload.enrollment.active_students,payload.enrollment.new_today,payload.enrollment.pullouts_today??null]};
  for(const [id,raw] of Object.entries(values)){const v=formatCard(id,raw),c=byId.get(id);c.primary[0]=v[0];c.metrics.forEach((m,i)=>m[1]=v[i+1]);}
  return {next,franchises:[]};
@@ -1075,7 +1092,7 @@ async function refreshDashboard(){
 function showLogin(message=""){
  generation++;clearInterval(refreshTimer);refreshTimer=null;requestController?.abort();requestController=null;inFlight=false;
  token="";try{sessionStorage.removeItem(TOKEN_KEY)}catch{}
- hasSnapshot=false;lastUpdated=null;franchiseData=[];
+ hasSnapshot=false;lastUpdated=null;franchiseData=[];scopeKeys.clear();
  for(const id of highlightTimers.keys())clearTimeout(highlightTimers.get(id));highlightTimers.clear();
  for(const card of cards.values())card.classList.remove(...pulseClasses);
  applySnapshot(emptySnapshot(),false);
